@@ -1,6 +1,6 @@
 import './Navigation.css'
 
-const portfolioLinks = [{ label: 'About', href: '/about' }, { label: 'Projects' }]
+const portfolioLinks = [{ label: 'About', href: '/about' }, { label: 'Projects', href: '/projects' }]
 
 export default function Navigation({ links = portfolioLinks, currentPath }) {
   return (

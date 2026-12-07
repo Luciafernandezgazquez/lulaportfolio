@@ -26,7 +26,7 @@ At the 1440 × 1024 reference size, the composition has 60 px side margins. Abou
 - The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 950 × 947 px bounds start at (503, 238) in the 2000 × 1333 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
 - Mouse movement anywhere on the page controls rotation. The first pointer position establishes the angle. Later movements accumulate the shortest signed angular difference. Time-based easing settles to the final angle and stops requesting frames.
 - Touch leaves the artwork static. Reduced motion displays the full name without a caret and keeps the artwork in its initial orientation. Effects release listeners, timers and pending frames when their components unmount.
-- Navigation uses Regular at rest and Bold on hover, keyboard focus or the active page. Each label reserves its bold width. About links to its page. Projects is a focusable placeholder.
+- Navigation uses Regular at rest and Bold on hover, keyboard focus or the active page. Each label reserves its bold width. About links to its page. Projects links to the carousel page.
 
 ## Responsive layout
 
@@ -36,7 +36,7 @@ The navigation, artwork and introduction occupy separate grid rows. The artwork 
 
 - Home implementation, responsive styling and motion behaviours are complete.
 - Review the local Home page against the supplied design. The written timing reference guided the name animation.
-- Projects remains the next page to design and connect.
+- Individual project pages remain pending.
 - GitHub and Vercel publication are pending local design approval.
 
 ## About page
@@ -44,3 +44,13 @@ The navigation, artwork and introduction occupy separate grid rows. The artwork 
 `src/pages/About.jsx` and `About.css` implement the 1440 × 1024 reference with a static Home logo, shared navigation, three right-aligned biography paragraphs in Neue Haas Display Roman and a lower-left CV link. About uses the Bold face in the active navigation state. The biography narrows and the page scrolls as needed on small screens.
 
 Native links connect Home and About. The Vercel rewrite serves the React entry point for direct visits to `/about`. The CV pill switches from solid to outlined over 180 ms on hover or keyboard focus. It opens the supplied `/CV_LUCIA_FERNANDEZ.pdf` in a new tab.
+
+## Projects page
+
+The shared navigation connects Home, About and Projects. A scoped Vercel rewrite serves direct visits to /projects. The introduction, carousel and contact section follow the long desktop composition and stack on narrow viewports.
+
+The project catalogue in src/data/projects.js stores the seven supplied artworks in filename order. Category and detail page paths are pending. The initial selection is the fourth card, matching the middle capsule in the reference. All cards preserve the original 940 × 840 composition.
+
+ProjectCarousel tracks one fractional position outside React. Perspective, horizontal distance, depth and inward rotation follow that position. Repeated slots wrap beyond the visible stage. Mouse and touch dragging track directly, then settle to the nearest project. Neighbour clicks, keyboard arrows and indicators share the same 560 ms ease-out. Reduced motion snaps directly. The browser retains vertical touch scrolling.
+
+Category assignments, social profile URLs, individual pages and form delivery are pending. The contact form uses native required and email validation. The email and phone links work independently.
