@@ -24,7 +24,7 @@
 
 :root {
   --color-background: #f2f3f1;
-  --color-primary: #ffbfae;
+  --color-primary: #EBB4A2;
   --font-display: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Arial, sans-serif;
   color: var(--color-primary);
   background: var(--color-background);

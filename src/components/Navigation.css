@@ -1,0 +1,35 @@
+.portfolio-nav {
+  display: flex;
+  justify-self: end;
+  font-weight: 400;
+  gap: clamp(2rem, 8.264vw, 12rem);
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+}
+
+.portfolio-nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.portfolio-nav a > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.portfolio-nav .nav-reserve {
+  visibility: hidden;
+  font-weight: 700;
+}
+
+.portfolio-nav a:is(:hover, :focus-visible, [aria-current='page']) {
+  font-weight: 700;
+}
+
+.portfolio-nav a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}

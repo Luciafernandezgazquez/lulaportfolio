@@ -15,7 +15,7 @@ The first stage delivers the Home page in the existing React and Vite applicatio
 
 ## Visual identity and reference
 
-The global background is `--color-background: #F2F3F1`. Text, the rule, the caret and link underlines use `--color-primary: #FFBFAE`. The `--font-display` family uses the supplied Neue Haas Grotesk Display Pro 65 Medium WOFF at weight 500. The font filename in the original assets is `NeueHaasDisplay-Mediu.woff`.
+The global background is `--color-background: #F2F3F1`. Text, the rule, the caret and navigation use `--color-primary: #EBB4A2`. The `--font-display` family uses the supplied Neue Haas Grotesk Display Pro 65 Medium WOFF at weight 500. The font filename in the original assets is `NeueHaasDisplay-Mediu.woff`.
 
 At the 1440 × 1024 reference size, the composition has 60 px side margins. About and Projects sit at the upper right. The visible circle is centred near (706, 433) and spans approximately 616 px. The lower-left introduction uses 78 px type with 94 px between baselines. Its two lines read “Hi” and “I’m Lucía Fernandez”. The 243 px rule sits beside 2026 at the lower right.
 
@@ -26,7 +26,7 @@ At the 1440 × 1024 reference size, the composition has 60 px side margins. Abou
 - The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 617 × 616 px bounds start at (448, 174) in the 1512 × 1056 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
 - Mouse movement anywhere on the page controls rotation. The first pointer position establishes the angle. Later movements accumulate the shortest signed angular difference. Time-based easing settles to the final angle and stops requesting frames.
 - Touch leaves the artwork static. Reduced motion displays the full name without a caret and keeps the artwork in its initial orientation. Effects release listeners, timers and pending frames when their components unmount.
-- Navigation underlines reveal in 180 ms on hover or keyboard focus. About links to its page. Projects is a focusable placeholder.
+- Navigation uses Regular at rest and Bold on hover, keyboard focus or the active page. Each label reserves its bold width. About links to its page. Projects is a focusable placeholder.
 
 ## Responsive layout
 

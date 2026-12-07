@@ -1,8 +1,10 @@
+import './Navigation.css'
+
 const portfolioLinks = [{ label: 'About', href: '/about' }, { label: 'Projects' }]
 
 export default function Navigation({ links = portfolioLinks, currentPath }) {
   return (
-    <nav className="home-nav" aria-label="Main navigation">
+    <nav className="portfolio-nav" aria-label="Main navigation">
       {links.map(({ label, href }) => (
         <a
           key={label}
@@ -12,6 +14,7 @@ export default function Navigation({ links = portfolioLinks, currentPath }) {
           aria-disabled={href ? undefined : true}
           tabIndex={href ? undefined : 0}
         >
+          <span aria-hidden="true" className="nav-reserve">{label}</span>
           <span>{label}</span>
         </a>
       ))}

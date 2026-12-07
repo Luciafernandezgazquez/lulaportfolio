@@ -27,11 +27,7 @@
   top: calc(-174 / 616 * 100%);
 }
 
-.about-header [aria-current='page'] {
-  font-weight: 700;
-}
-
-.about-header .home-nav {
+.about-header .portfolio-nav {
   gap: clamp(2rem, 7.99vw, 12rem);
 }
 
@@ -40,7 +36,7 @@
   width: min(100%, 22em);
   margin: clamp(2rem, 6.15vh, 5rem) 0 3rem;
   font-size: clamp(1.125rem, 1.6667vw, 2rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.20833;
   text-align: right;
 }
