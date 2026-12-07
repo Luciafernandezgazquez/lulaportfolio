@@ -26,7 +26,7 @@ At the 1440 × 1024 reference size, the composition has 60 px side margins. Abou
 - The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 617 × 616 px bounds start at (448, 174) in the 1512 × 1056 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
 - Mouse movement anywhere on the page controls rotation. The first pointer position establishes the angle. Later movements accumulate the shortest signed angular difference. Time-based easing settles to the final angle and stops requesting frames.
 - Touch leaves the artwork static. Reduced motion displays the full name without a caret and keeps the artwork in its initial orientation. Effects release listeners, timers and pending frames when their components unmount.
-- Navigation underlines reveal in 180 ms on hover or keyboard focus. Both items are focusable and announced as unavailable until their destinations exist.
+- Navigation underlines reveal in 180 ms on hover or keyboard focus. About links to its page. Projects is a focusable placeholder.
 
 ## Responsive layout
 
@@ -36,5 +36,11 @@ The navigation, artwork and introduction occupy separate grid rows. The artwork 
 
 - Home implementation, responsive styling and motion behaviours are complete.
 - Review the local Home page against the supplied design. The written timing reference guided the name animation.
-- About and Projects are future pages. When each page exists, supply its destination through the navigation component’s `href` field.
+- Projects remains the next page to design and connect.
 - GitHub and Vercel publication are pending local design approval.
+
+## About page
+
+`src/pages/About.jsx` and `About.css` implement the 1440 × 1024 reference with a static Home logo, shared navigation, three right-aligned biography paragraphs in Neue Haas Display Roman and a lower-left CV link. About uses the Bold face in the active navigation state. The biography narrows and the page scrolls as needed on small screens.
+
+Native links connect Home and About. The Vercel rewrite serves the React entry point for direct visits to `/about`. The CV pill switches from solid to outlined over 180 ms on hover or keyboard focus. It opens the supplied `/CV_LUCIA_FERNANDEZ.pdf` in a new tab.
