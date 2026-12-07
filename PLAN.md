@@ -1,0 +1,40 @@
+# Lucía Fernandez portfolio
+
+## Scope and architecture
+
+The first stage delivers the Home page in the existing React and Vite application. Run `npm run dev` for local review, `npm run lint` for ESLint and `npm run build` for the production bundle in `dist/`.
+
+| File | Responsibility |
+| --- | --- |
+| `src/main.jsx` and `src/App.jsx` | Mount React and render Home at the entry point. |
+| `src/index.css` | Register the web font and define shared colour and typography variables. |
+| `src/pages/Home.jsx` and `Home.css` | Compose the navigation, artwork, introduction and year. Own the responsive layout and visual treatments. |
+| `src/components/Navigation.jsx` | Render the navigation from labels and optional destinations. |
+| `src/components/Typewriter.jsx` | Animate the name, reserve its full width and respond to changes in motion preference. |
+| `src/components/RotatingArtwork.jsx` | Track pointer angles and ease the artwork around its visible centre. |
+
+## Visual identity and reference
+
+The global background is `--color-background: #F2F3F1`. Text, the rule, the caret and link underlines use `--color-primary: #FFBFAE`. The `--font-display` family uses the supplied Neue Haas Grotesk Display Pro 65 Medium WOFF at weight 500. The font filename in the original assets is `NeueHaasDisplay-Mediu.woff`.
+
+At the 1440 × 1024 reference size, the composition has 60 px side margins. About and Projects sit at the upper right. The visible circle is centred near (706, 433) and spans approximately 616 px. The lower-left introduction uses 78 px type with 94 px between baselines. Its two lines read “Hi” and “I’m Lucía Fernandez”. The 243 px rule sits beside 2026 at the lower right.
+
+## Implemented interactions
+
+- The introduction starts with the full name. After a 1.8 second hold, the name erases at 60 ms per character. Following a 350 ms pause, the next name types at 90 ms per character. The cycle runs through Lucía Fernandez, Lula and Lu. A blinking caret follows the current text.
+- An invisible copy of the full name reserves its width. The heading exposes a stable accessible name throughout the animation.
+- The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 617 × 616 px bounds start at (448, 174) in the 1512 × 1056 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
+- Mouse movement anywhere on the page controls rotation. The first pointer position establishes the angle. Later movements accumulate the shortest signed angular difference. Time-based easing settles to the final angle and stops requesting frames.
+- Touch leaves the artwork static. Reduced motion displays the full name without a caret and keeps the artwork in its initial orientation. Effects release listeners, timers and pending frames when their components unmount.
+- Navigation underlines reveal in 180 ms on hover or keyboard focus. Both items are focusable and announced as unavailable until their destinations exist.
+
+## Responsive layout
+
+The navigation, artwork and introduction occupy separate grid rows. The artwork scales against viewport width, height and the space available in its row. Landscape layouts keep the introduction and year on a shared baseline. Square and portrait layouts centre the artwork in the available space and place the year on a separate right-aligned row beneath the introduction.
+
+## Review and next stage
+
+- Home implementation, responsive styling and motion behaviours are complete.
+- Review the local Home page against the supplied design. The written timing reference guided the name animation.
+- About and Projects are future pages. When each page exists, supply its destination through the navigation component’s `href` field.
+- GitHub and Vercel publication are pending local design approval.
