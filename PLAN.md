@@ -53,4 +53,4 @@ The project catalogue in src/data/projects.js stores the seven supplied artworks
 
 ProjectCarousel tracks one fractional position outside React. Perspective, horizontal distance, depth and inward rotation follow that position. Repeated slots wrap beyond the visible stage. Mouse and touch dragging track directly, then settle to the nearest project. Neighbour clicks, keyboard arrows and indicators share the same 560 ms ease-out. Reduced motion snaps directly. The browser retains vertical touch scrolling.
 
-Category assignments, social profile URLs, individual pages and form delivery are pending. The contact form uses native required and email validation. The email and phone links work independently.
+Category assignments, social profile URLs, and individual pages are pending. The contact form validates required fields and email, then posts to the Portfolio Formspree endpoint with inline delivery feedback. The email and phone links work independently.
