@@ -12,6 +12,8 @@ const track = [...projects, ...projects, ...projects]
 function ProjectCard({ project, slot }) {
   return (
     <button className="project-card" type="button" tabIndex={-1} data-slot={slot} aria-label={project.title}>
+      <span className="card-ground-shadow" aria-hidden="true" />
+      <span className="card-edge" aria-hidden="true" />
       <img src={project.image} width="940" height="840" alt="" draggable="false" />
     </button>
   )
@@ -36,6 +38,7 @@ export default function ProjectCarousel() {
     const scene = stage.current
     const section = scene.parentElement
     const cards = [...scene.children]
+    const shadows = cards.map(card => card.querySelector('.card-ground-shadow'))
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let position = start, activeIndex = start
     let frame = 0, lastTime = null
@@ -54,15 +57,19 @@ export default function ProjectCarousel() {
         const d = Math.abs(offset)
         card.hidden = d > 5
         if (card.hidden) return
-        const depth = cardWidth * (0.50 * Math.min(d, 1) + 0.27 * Math.min(Math.max(d - 1, 0), 2))
+        // Ease into depth at the front of the track so the face passes smoothly through centre.
+        const front = Math.min(d, 1)
+        const depthRatio = 0.67 * front * front * (2 - front) + 0.42 * Math.min(Math.max(d - 1, 0), 2)
+        const depth = cardWidth * depthRatio
         const distance = cardWidth * (Math.min(d, 1) * 0.99
           + Math.min(Math.max(d - 1, 0), 1) * 0.60
           + Math.min(Math.max(d - 2, 0), 1) * 0.34)
           + Math.max(0, d - 3) * stageWidth / 2
         const x = distance * (1 + depth / perspective)
         const edgeAngle = Math.atan2(perspective + depth, x)
-        const tilt = Math.min(d * 0.77, edgeAngle * 0.93)
+        const tilt = Math.min(d * 0.85, edgeAngle * 0.92)
         card.style.transform = `translateX(${Math.sign(offset) * x}px) translateZ(${-depth}px) rotateY(${Math.sign(offset) * tilt}rad)`
+        shadows[index].style.opacity = String(0.095 / (1 + depthRatio))
         card.style.zIndex = String(Math.round(1000 - d * 100))
         card.setAttribute('aria-hidden', String(d > 3.5))
       })
@@ -71,7 +78,7 @@ export default function ProjectCarousel() {
     function measure() {
       stageWidth = scene.clientWidth
       cardWidth = parseFloat(getComputedStyle(scene).getPropertyValue('font-size'))
-      perspective = cardWidth * 3.5
+      perspective = cardWidth * 2.7
       scene.style.perspective = perspective + 'px'
       paint()
     }
