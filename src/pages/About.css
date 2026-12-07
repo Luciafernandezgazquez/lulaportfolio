@@ -21,10 +21,10 @@
 
 .about-logo img {
   position: absolute;
-  width: calc(1512 / 617 * 100%);
-  height: auto;
-  left: calc(-448 / 617 * 100%);
-  top: calc(-174 / 616 * 100%);
+  width: calc(2000 / 950 * 100%);
+  height: calc(1333 / 947 * 100%);
+  left: calc(-503 / 950 * 100%);
+  top: calc(-238 / 947 * 100%);
 }
 
 .about-header .portfolio-nav {
@@ -33,11 +33,12 @@
 
 .about-bio {
   align-self: flex-end;
-  width: min(100%, 22em);
+  --bio-spacing-unit: clamp(1.125rem, 1.6667vw, 2rem);
+  width: min(100%, calc(22 * var(--bio-spacing-unit)));
   margin: clamp(2rem, 6.15vh, 5rem) 0 3rem;
-  font-size: clamp(1.125rem, 1.6667vw, 2rem);
+  font-size: 20px;
   font-weight: 500;
-  line-height: 1.20833;
+  line-height: 1.3;
   text-align: right;
 }
 
@@ -46,12 +47,16 @@
 }
 
 .about-bio p + p {
-  margin-top: 1.20833em;
+  margin-top: calc(1.20833 * var(--bio-spacing-unit));
 }
 
 .about-place,
 .about-sentence {
   display: inline-block;
+}
+
+@media (max-width: 47.999rem) {
+  .about-bio { font-size: 1.125rem; }
 }
 
 @media (min-width: 48rem) {

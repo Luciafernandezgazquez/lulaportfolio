@@ -6,7 +6,7 @@ export default function About() {
     <main className="about" aria-label="About Lucía Fernandez">
       <header className="about-header">
         <a className="about-logo" href="/" aria-label="Home">
-          <img src="/images/CIRCLE_HOME.png" alt="" width="1512" height="1056" />
+          <img src="/images/CIRCLE_HOME.png" alt="" width="2000" height="1333" />
         </a>
         <Navigation currentPath="/about" />
       </header>

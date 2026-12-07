@@ -30,12 +30,12 @@
 }
 
 .artwork-rotor img {
-  /* Alpha bounds in the 1512 × 1056 original start at (448, 174). */
+  /* Alpha bounds in the 2000 × 1333 original start at (503, 238). */
   position: absolute;
-  width: calc(1512 / 617 * 100%);
-  height: auto;
-  left: calc(-448 / 617 * 100%);
-  top: calc(-174 / 616 * 100%);
+  width: calc(2000 / 950 * 100%);
+  height: calc(1333 / 947 * 100%);
+  left: calc(-503 / 950 * 100%);
+  top: calc(-238 / 947 * 100%);
 }
 
 .home-bottom {

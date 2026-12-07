@@ -23,7 +23,7 @@ At the 1440 × 1024 reference size, the composition has 60 px side margins. Abou
 
 - The introduction starts with the full name. After a 1.8 second hold, the name erases at 60 ms per character. Following a 350 ms pause, the next name types at 90 ms per character. The cycle runs through Lucía Fernandez, Lula and Lu. A blinking caret follows the current text.
 - An invisible copy of the full name reserves its width. The heading exposes a stable accessible name throughout the animation.
-- The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 617 × 616 px bounds start at (448, 174) in the 1512 × 1056 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
+- The original artwork lives at `public/images/CIRCLE_HOME.png`. Its visible 950 × 947 px bounds start at (503, 238) in the 2000 × 1333 px PNG. CSS positions the original image inside those bounds so the rotor turns around the visible centre.
 - Mouse movement anywhere on the page controls rotation. The first pointer position establishes the angle. Later movements accumulate the shortest signed angular difference. Time-based easing settles to the final angle and stops requesting frames.
 - Touch leaves the artwork static. Reduced motion displays the full name without a caret and keeps the artwork in its initial orientation. Effects release listeners, timers and pending frames when their components unmount.
 - Navigation uses Regular at rest and Bold on hover, keyboard focus or the active page. Each label reserves its bold width. About links to its page. Projects is a focusable placeholder.

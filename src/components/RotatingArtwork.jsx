@@ -82,7 +82,7 @@ export default function RotatingArtwork() {
     <div className="artwork-stage">
       <div className="artwork-bounds">
         <div className="artwork-rotor" ref={artwork}>
-          <img src="/images/CIRCLE_HOME.png" alt="" width="1512" height="1056" draggable="false" />
+          <img src="/images/CIRCLE_HOME.png" alt="" width="2000" height="1333" draggable="false" />
         </div>
       </div>
     </div>
