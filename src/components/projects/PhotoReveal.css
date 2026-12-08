@@ -1,0 +1,30 @@
+/* Each project page sets the reveal area’s size and where its text sits. */
+.photo-reveal { position: relative; }
+.photo-reveal-field { position: absolute; inset: 0; }
+.photo-reveal-item {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  animation: photo-reveal-in 0.3s ease-out both;
+}
+@keyframes photo-reveal-in {
+  from { opacity: 0; transform: scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-reveal-item { animation: none; }
+}
+.photo-reveal-all {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45em 0.85em;
+  background: var(--color-background);
+  color: var(--project-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.photo-reveal-all:not(:focus-visible) { clip-path: inset(50%); }

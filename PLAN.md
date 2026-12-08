@@ -107,4 +107,17 @@ ProjectLayout accepts optional footerArt, and ProjectParagraphs supports { br: t
 
 Web copies with lowercase ASCII names live in public/images/peter-pan. Originals stay in public/PETERPAN_PROJECT. PNGs are trimmed only to their visible content or flat background.
 
-On Bloom, Starbucks and STAP detail pages remain pending.
+### On Bloom
+
+On Bloom is available at /projects/on-bloom from its carousel card, with its own Vercel rewrite. src/pages/OnBloom.jsx and OnBloom.css compose it from src/data/onBloom.js, and the images live in public/images/on-bloom. The hero mockup fits the viewport uncropped. A reveal area follows, about 1.5–2 viewport heights tall, with the description at its top left and 2026 beside it. The description keeps the design's line breaks on desktop and wraps naturally on mobile. The footer image spans the full width, with the Photography and Editorial pills centred over it.
+
+src/components/projects/PhotoReveal.jsx (geometry in revealLayout.js) reveals the 21 photographs once each, in random order:
+- With a mouse, a photo appears at the cursor after every 140 px of movement. It fades in over 0.3 s from 95% scale and stays in place.
+- Photos are 150–260 px wide (portraits 140–175 px) and scale with the area.
+- Photos keep 24 px clear of every element marked data-reveal-avoid. They never touch each other and stay fully inside the area. A blocked spot is skipped until the next movement.
+- Each photo remembers where it first appeared. Resizing re-lays the photos from those positions, so they never permanently move or disappear.
+- On touch screens, taps reveal photos, and so does scrolling, with the step scaled so one pass reveals them all.
+- Reduced motion places every photo at once in a stable scattered layout.
+- A "Show all photographs" button appears on keyboard focus.
+
+Starbucks and STAP detail pages remain pending.

@@ -1,0 +1,76 @@
+/*
+  Measurements come from the 1440 px On Bloom design (1320 px editorial column).
+  As on the other project pages, the column renders at 83% of the content width, capped
+  by the viewport height. The page is a size container, so --px (one design pixel) also
+  works in the full-bleed footer.
+*/
+.on-bloom {
+  --project-ink: #5a617e;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  --editorial-width: min(83cqw, calc(var(--available-height) * 16 / 9));
+  --px: calc(var(--editorial-width) / 1320);
+  container-type: inline-size;
+  overflow-x: clip;
+  padding-bottom: 0;
+}
+.on-bloom-content {
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+/* The whole 4:3 mockup fits the viewport below the header, uncropped. */
+.on-bloom-hero {
+  display: block;
+  width: min(100%, calc(var(--available-height) * 2400 / 1800));
+  height: auto;
+  margin: 0 auto;
+}
+
+/* The reveal area: text at the top left, 2026 beside it, photos everywhere else. */
+.on-bloom .photo-reveal { height: max(calc(1200 * var(--px)), 110svh); margin: calc(89 * var(--px)) 0 calc(120 * var(--px)); }
+.on-bloom-description {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.on-bloom-description p { margin: 0; white-space: nowrap; }
+.on-bloom-description p + p { margin-top: 1.2em; }
+.on-bloom-description strong { font-weight: 700; }
+.on-bloom-year {
+  position: absolute;
+  z-index: 1;
+  left: calc(593 * var(--px));
+  top: calc(10 * var(--px));
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* Full-bleed footer image with the category pills centred on top. */
+.on-bloom .project-badges {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: calc(var(--pill-width) * 85 / 169);
+  margin: 0 calc(-1 * var(--gutter));
+}
+.on-bloom-footer { grid-area: 1 / 1 / 2 / -1; display: block; width: 100%; height: auto; }
+.on-bloom .project-badges .carousel-label { grid-row: 1; }
+.on-bloom .project-badges .carousel-label:nth-of-type(1) { grid-column: 2; }
+.on-bloom .project-badges .carousel-label:nth-of-type(2) { grid-column: 3; }
+
+@media (max-width: 760px) {
+  .on-bloom { --editorial-width: min(100cqw, calc(var(--available-height) * 16 / 9)); }
+  .on-bloom .photo-reveal { display: flex; flex-direction: column; height: auto; margin: 2.5rem 0 3rem; }
+  .on-bloom-description, .on-bloom-year { position: static; }
+  .on-bloom-description { font-size: 1.0625rem; }
+  .on-bloom-description p { white-space: normal; }
+  .on-bloom-description br { display: none; }
+  .on-bloom-year { order: -1; margin-bottom: 1rem; text-align: right; }
+  .on-bloom .photo-reveal-field { position: relative; inset: auto; height: calc(var(--editorial-width) * 3.2); margin-top: 2rem; }
+  .on-bloom .project-badges { column-gap: 1rem; }
+}
