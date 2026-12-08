@@ -1,0 +1,70 @@
+/*
+  Measurements come from the 1440 px Starbucks design (1320 px editorial column).
+  As on the other project pages, the column renders at 83% of the content width, capped so
+  the header and the poster row fit the first viewport. --px is one design pixel.
+*/
+.starbucks {
+  --project-ink: #5a617e;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  --editorial-width: min(83cqw, calc(var(--available-height) * 2200 / 1171));
+  --px: calc(var(--editorial-width) / 1320);
+  container-type: inline-size;
+  padding-bottom: calc(69 * var(--px));
+}
+.starbucks-content {
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+.starbucks-content img { display: block; max-width: 100%; height: auto; }
+.starbucks-hero, .starbucks-content .starbucks-hero img { display: block; width: 100%; }
+.starbucks-posters { display: none; }
+
+/* Cups on the left; right-aligned text with the year level with the bottom of the cups. */
+.starbucks-intro { display: flex; justify-content: space-between; margin-top: calc(143 * var(--px)); }
+.starbucks-content .starbucks-cups { flex: none; width: calc(495 * var(--px)); margin-left: calc(100 * var(--px)); }
+.starbucks-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: calc(5 * var(--px));
+  text-align: right;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.starbucks-description p { margin: 0; white-space: nowrap; }
+.starbucks-description p + p { margin-top: 1.2em; }
+.starbucks-description strong { font-weight: 700; }
+.starbucks-text time { display: block; margin: auto 0 -0.2em; }
+
+.starbucks-content .starbucks-wall { width: calc(643 * var(--px)); margin: calc(208 * var(--px)) auto 0; }
+
+.starbucks-illustrations {
+  display: grid;
+  grid-template-columns: repeat(3, calc(307 * var(--px)));
+  justify-content: center;
+  gap: calc(47 * var(--px));
+  margin-top: calc(195 * var(--px));
+}
+.starbucks-illustrations img { width: 100%; }
+
+.starbucks .project-badges { margin-top: calc(161 * var(--px)); }
+
+@media (max-width: 760px) {
+  .starbucks { --editorial-width: 100cqw; padding-bottom: 1rem; }
+  .starbucks-content .starbucks-hero { display: none; }
+  .starbucks-posters { display: grid; gap: 1rem; }
+  .starbucks-posters img { width: 100%; }
+  .starbucks-posters picture { display: block; }
+  .starbucks-intro { flex-direction: column; margin-top: 3rem; }
+  .starbucks-content .starbucks-cups { width: 80%; margin: 0 auto; }
+  .starbucks-text { padding-top: 0; margin-top: 2rem; font-size: 1.0625rem; }
+  .starbucks-description p { white-space: normal; }
+  .starbucks-description br { display: none; }
+  .starbucks-text time { margin: 1.2em 0 0; }
+  .starbucks-content .starbucks-wall { width: 100%; margin-top: 3rem; }
+  .starbucks-illustrations { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3rem; }
+  .starbucks .project-badges { margin-top: 3rem; }
+}

@@ -120,4 +120,11 @@ src/components/projects/PhotoReveal.jsx (geometry in revealLayout.js) reveals th
 - Reduced motion places every photo at once in a stable scattered layout.
 - A "Show all photographs" button appears on keyboard focus.
 
-Starbucks and STAP detail pages remain pending.
+### Starbucks
+
+Starbucks is available at /projects/starbucks from its carousel card, with its own Vercel rewrite. src/pages/Starbucks.jsx and Starbucks.css compose it from src/data/starbucks.js, and the images live in public/images/starbucks. Every image is static.
+- The hero is STARBUCKS_1 trimmed to the three posters, with the shadows between them flattened onto the page background. It fits the first viewport. On narrow screens the three posters are stacked from separate crops; picture sources stop each layout downloading the other's images.
+- An interactive Three.js cup sits on the left, in the static cups mockup's box (src/components/projects/Cup3D.jsx and cupScene.js). It is a tapered paper cup with a rolled rim and a ridged black lid. CUP_PRINT (starbucks-cup-print.webp) is tiled in a staggered pattern and mapped log-polar on the unrolled cone, so the artwork is never stretched. Soft key lighting and a contact shadow match the mockup, and the background stays transparent. The cup turns slowly; dragging or the arrow keys spin it, and it renders only while on screen. Three.js loads as a separate chunk on this page only. Without WebGL, or with reduced motion, the static mockup (STARBUCKS2) is shown instead. The right-aligned text keeps the design's line breaks on wide screens, and 2026 sits level with the bottom of the cups. On narrow screens the text follows the cups.
+- The poster wall (STARBUCKS_3) is centred, followed by the flat illustrations (STARBUCKS_4, 5 and 6: US Open, Fourth of July, Christmas) in a centred row of three.
+
+STAP detail page remains pending.
