@@ -1,15 +1,10 @@
-import Navigation from '../components/Navigation.jsx'
+import PortfolioHeader from '../components/PortfolioHeader.jsx'
 import './About.css'
 
 export default function About() {
   return (
     <main className="about" aria-label="About Lucía Fernandez">
-      <header className="about-header">
-        <a className="about-logo" href="/" aria-label="Home">
-          <img src="/images/CIRCLE_HOME.png" alt="" width="2000" height="1333" />
-        </a>
-        <Navigation currentPath="/about" />
-      </header>
+      <PortfolioHeader currentPath="/about" />
       <div className="about-bio">
         <p>Hi again! I’m Lucia, a third-year Graphic Design and Multimedia student currently on <span className="about-place">Erasmus in Antwerp.</span></p>
         <p>Growing up between Spain and Canada gave me the opportunity to experience different cultures and perspectives, shaping the way I see the world and approach creativity.</p>

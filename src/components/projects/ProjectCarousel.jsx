@@ -154,6 +154,10 @@ export default function ProjectCarousel({ ref }) {
           }
         }
       },
+      openActive() {
+        const path = projects[activeIndex].pagePath
+        if (path) window.location.assign(path)
+      },
       select: index => settle(nearest(index, position)),
       step: direction => settle((snap?.to ?? Math.round(position)) + direction),
       toggle() {
@@ -250,6 +254,7 @@ export default function ProjectCarousel({ ref }) {
 
   return <section id="projects-carousel" tabIndex={-1} className="carousel" aria-label="Featured projects" aria-roledescription="carousel"
     onKeyDown={e => {
+      if (e.key === 'Enter' && e.target === stage.current) controls.current.openActive()
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
         controls.current.step(e.key === 'ArrowLeft' ? -1 : 1)

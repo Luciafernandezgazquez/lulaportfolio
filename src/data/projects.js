@@ -1,5 +1,7 @@
+import { komvidaContent } from './komvida.js'
+
 const cards = [
-  ['komvida', 'Komvida', 'P1_KOMVIDA_CARD.png', ['Branding']],
+  ['komvida', 'Komvida', 'P1_KOMVIDA_CARD.png', ['Branding'], { pagePath: '/projects/komvida', content: komvidaContent }],
   ['pami', 'Pamí', 'P2_PAMÍ_CARD.png', ['Branding']],
   ['wilder', 'Wilder', 'P3_WILDER_CARD.png', ['Branding', 'Retail']],
   ['peter-pan', 'Peter Pan', 'P4_PETERPAN_CARD.png', ['Editorial']],
@@ -8,6 +10,6 @@ const cards = [
   ['stap', 'STAP', 'P7_STAP_CARD copia.png', ['UX/UI']],
 ]
 
-export const projects = cards.map(([id, title, filename, categories]) => ({
-  id, title, image: '/images/' + filename, categories, pagePath: null,
+export const projects = cards.map(([id, title, filename, categories, details]) => ({
+  id, title, image: '/images/' + filename, categories, pagePath: null, ...details,
 }))

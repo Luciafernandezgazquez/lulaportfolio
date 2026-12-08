@@ -54,3 +54,11 @@ The project catalogue in src/data/projects.js stores the seven supplied artworks
 ProjectCarousel tracks one fractional position outside React. Perspective, horizontal distance, depth and inward rotation follow that position. Repeated slots wrap beyond the visible stage. Mouse and touch dragging track directly, then settle to the nearest project. Neighbour clicks, keyboard arrows and indicators share the same 560 ms ease-out. Reduced motion snaps directly. The browser retains vertical touch scrolling.
 
 Individual pages are pending. The carousel displays the nearest project’s category artwork from public/Buttons, keeping shared labels mounted between projects. The contact form validates required fields and email, then posts to the Portfolio Formspree endpoint with inline delivery feedback. The email and phone links work independently.
+
+## Individual project pages
+
+Komvida is available at /projects/komvida from its central carousel card. Its explicit Vercel rewrite serves direct requests and refreshes. The shared PortfolioHeader links back to Home and Projects. ProjectLayout provides the header and category footer, while each project chooses its own content and arrangement.
+
+The catalogue entry references src/data/komvida.js for slide descriptions, mockups and editorial copy. ProjectSlideshow supports keyboard, click and touch navigation. It mounts the current image and immediate neighbours, keeps a fixed aspect ratio, and respects reduced motion. The Komvida page uses the two-column image grid and project-specific blue-grey copy. The billboard asset was recovered from page 2 of the original Komvida brand manual because the supplied 04 mockup JPEG was a single pixel.
+
+Pamí, Wilder, Peter Pan, On Bloom, Starbucks and STAP detail pages remain pending.
