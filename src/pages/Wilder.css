@@ -1,0 +1,195 @@
+/*
+  Measurements come from the 1440 px Wilder design (1320 px editorial column).
+  As on Komvida and PaMí, the column renders at 83% of the content width, capped so the
+  16:9 hero and header fit the first viewport. --px is one design pixel at that scale;
+  inside the two research columns --col is one design pixel of the 640 px column.
+*/
+.wilder {
+  --project-ink: #5a617e;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  --editorial-width: min(83%, calc(var(--available-height) * 16 / 9));
+  overflow-x: clip;
+}
+.wilder-content {
+  --px: calc(100cqw / 1320);
+  container-type: inline-size;
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+/* Every image fits the viewport below the header, uncropped. */
+.wilder-content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--available-height);
+  object-fit: contain;
+}
+
+.wilder-intro, .wilder-slides, .wilder-research {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(40 * var(--px));
+}
+.wilder-intro { margin-top: calc(154.5 * var(--px)); align-items: stretch; }
+.wilder-content .wilder-poster { align-self: start; object-position: left top; }
+/* The poster alone sets the row height; the column stretches to it and never makes the row taller. */
+.wilder-intro-text { display: flex; flex-direction: column; contain: size; }
+.wilder-description { font-size: 18px; line-height: 1.2; }
+.wilder-description p { max-width: 18em; margin: 0; }
+.wilder-description p + p { margin-top: 1.2em; }
+.wilder-description strong { font-weight: 700; }
+.wilder-intro time { display: block; margin: 1.2em 0 calc(81.5 * var(--px)); text-align: right; font-size: 18px; line-height: 1.2; }
+/* Pushed to the bottom so it ends level with the poster; shrinks proportionally if space runs out. */
+.wilder-content .wilder-social {
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  margin: auto 0 0;
+  object-position: center bottom;
+}
+
+.wilder-slides { margin-top: calc(195 * var(--px)); }
+.wilder .project-slideshow { width: 100%; aspect-ratio: 16 / 9; }
+
+.wilder-research { margin-top: calc(204 * var(--px)); align-items: start; }
+.wilder-sketches, .wilder-ai { --col: calc(100cqw / 640); container-type: inline-size; }
+
+.wilder-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1em;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.wilder-rule { flex: 1; height: 1px; background: currentColor; }
+.wilder-sketches-title { width: calc(339 * var(--col)); }
+.wilder-ai-title { width: calc(633 * var(--col)); }
+.wilder-floor-title { width: calc(979 * var(--px)); }
+
+.wilder-sketch-board { position: relative; height: calc(580 * var(--col)); margin-top: calc(44 * var(--col)); }
+.wilder-sketch {
+  position: absolute;
+  left: calc(var(--left) * var(--col));
+  top: calc(var(--top) * var(--col));
+  width: calc(var(--size) * var(--col));
+  margin: 0;
+}
+.wilder-sketch img { transition: transform 0.3s ease; }
+.wilder-sketch:hover img { transform: scale(1.06); }
+.wilder-dot {
+  position: absolute;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.wilder-sketch .wilder-dot { top: calc(-14 * var(--col)); width: calc(28 * var(--col)); height: calc(28 * var(--col)); }
+.wilder-sketch[data-corner='right'] .wilder-dot { right: calc(-14 * var(--col)); }
+.wilder-sketch[data-corner='left'] .wilder-dot { left: calc(-14 * var(--col)); }
+
+.crossfade-slideshow { position: relative; aspect-ratio: 1492 / 1054; margin-top: calc(57 * var(--col)); }
+.wilder-content .crossfade-slideshow img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.wilder-content .crossfade-slideshow img[data-active='true'] { opacity: 1; }
+.crossfade-controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.375rem;
+}
+.crossfade-controls button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45em 0.85em;
+  background: var(--color-background);
+  color: var(--project-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.crossfade-controls button:focus-visible { outline: 1px solid var(--project-ink); outline-offset: 2px; }
+@media (hover: hover) {
+  .crossfade-slideshow:not(:hover):not(:focus-within) .crossfade-controls { clip-path: inset(50%); }
+}
+.crossfade-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.wilder-floor { margin: calc(285 * var(--px)) 0 calc(179 * var(--px)); }
+.wilder-floor-body {
+  display: grid;
+  grid-template-columns: calc(692.3 * var(--px)) calc(287 * var(--px));
+  align-items: start;
+  margin-top: calc(29 * var(--px));
+}
+.wilder-legend {
+  position: relative;
+  width: calc(339 * var(--px));
+  margin: calc(7.7 * var(--px)) 0 0;
+  padding: calc(13 * var(--px)) 0 calc(12 * var(--px));
+  list-style: none;
+  font-size: 16px;
+}
+.wilder-legend::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(51 * var(--px));
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.wilder-legend li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: calc(70 * var(--px));
+}
+.wilder-legend .wilder-dot { left: calc(11.5 * var(--px)); width: calc(28 * var(--px)); height: calc(28 * var(--px)); }
+.wilder-content .wilder-floor-plan { mix-blend-mode: multiply; }
+
+.wilder .project-badges {
+  gap: calc(var(--pill-width) * 85 / 169);
+  margin: 0 0 clamp(2rem, 13.2vw, 14rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wilder-sketch img, .wilder-content .crossfade-slideshow img { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .wilder { --editorial-width: min(100%, calc(var(--available-height) * 16 / 9)); }
+  .wilder-intro, .wilder-slides, .wilder-research { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+  .wilder-intro, .wilder-slides, .wilder-research { margin-top: 3rem; }
+  .wilder-description { font-size: 1.0625rem; }
+  .wilder-description p { max-width: none; }
+  .wilder-intro-text { contain: none; }
+  .wilder-intro time { margin: 1rem 0 0; }
+  .wilder-content .wilder-social { flex: none; width: 100%; margin: 1.5rem 0 0; }
+  .wilder-sketches-title, .wilder-ai-title, .wilder-floor-title { width: 100%; }
+  .wilder-sketch-board { margin-top: 2rem; }
+  .crossfade-slideshow { margin-top: 1.5rem; }
+  .wilder-floor { margin: 3.5rem 0 3rem; }
+  .wilder-floor-body { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; margin-top: 1.5rem; }
+  .wilder-legend { width: min(100%, 20rem); margin: 0; padding: 0.5rem 0; }
+  .wilder-legend::before { width: 2.75rem; }
+  .wilder-legend li { height: 3rem; }
+  .wilder-legend .wilder-dot { left: 0.625rem; width: 1.5rem; height: 1.5rem; }
+  .wilder-content .wilder-floor-plan { width: 70%; margin: 0 auto; }
+  .wilder .project-badges { gap: 1rem; margin-bottom: 1rem; }
+}

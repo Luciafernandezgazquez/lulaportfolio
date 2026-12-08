@@ -1,0 +1,93 @@
+/*
+  Measurements come from the 1440 px Peter Pan design (1320 px editorial column).
+  As on the other project pages, the column renders at 83% of the content width, capped so
+  the header and hero fit the first viewport. The page is a size container, so --px (one
+  design pixel) also works in the full-bleed footer band outside the column.
+*/
+.peter-pan {
+  --project-ink: #5a617e;
+  --band: #95bfe7;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  --editorial-width: min(83cqw, calc(var(--available-height) * 11673 / 6969));
+  --px: calc(var(--editorial-width) / 1320);
+  container-type: inline-size;
+  overflow-x: clip;
+  padding-bottom: 0;
+}
+.peter-pan-content {
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+/* Every image fits the viewport below the header, uncropped. */
+.peter-pan-content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--available-height);
+  object-fit: contain;
+}
+
+/* Poster, circle and year keep their design positions inside one 1320 × 570 area. */
+.peter-pan-objects { position: relative; height: calc(570 * var(--px)); margin-top: calc(92.9 * var(--px)); }
+.peter-pan-content .peter-pan-poster { position: absolute; left: calc(25 * var(--px)); top: calc(45 * var(--px)); width: calc(605 * var(--px)); }
+.peter-pan-content .peter-pan-circle { position: absolute; left: calc(795.5 * var(--px)); top: 0; width: calc(565 * var(--px)); }
+.peter-pan-objects time {
+  position: absolute;
+  right: 0;
+  top: calc(501 * var(--px));
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.peter-pan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(30 * var(--px)) calc(40 * var(--px));
+  align-items: start;
+  margin-top: calc(164 * var(--px));
+}
+.peter-pan-description { align-self: center; font-size: 18px; line-height: 1.2; }
+.peter-pan-description p { max-width: 23.2em; margin: 0; }
+.peter-pan-description p + p { margin-top: 1.2em; }
+.peter-pan-description strong { font-weight: 700; }
+
+/* Full-bleed band in the silhouette image’s own background colour. */
+.peter-pan .project-badges {
+  position: relative;
+  align-items: center;
+  gap: 0;
+  height: calc(407 * var(--px));
+  margin: calc(143 * var(--px)) calc(-1 * var(--gutter)) 0;
+  background: var(--band);
+}
+.peter-pan-silhouette {
+  position: absolute;
+  left: calc(50% - 395.8 * var(--px));
+  top: calc(42 * var(--px));
+  width: calc(222 * 0.99 * var(--px));
+  height: auto;
+}
+.peter-pan .project-badges .carousel-label {
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .peter-pan { --editorial-width: min(100cqw, calc(var(--available-height) * 11673 / 6969)); }
+  .peter-pan-objects { display: grid; height: auto; row-gap: 1.5rem; margin-top: 3rem; }
+  .peter-pan-content .peter-pan-poster, .peter-pan-content .peter-pan-circle { position: static; width: 100%; }
+  .peter-pan-content .peter-pan-circle { width: 80%; justify-self: center; }
+  .peter-pan-objects time { position: static; text-align: right; }
+  .peter-pan-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; margin-top: 3rem; }
+  .peter-pan-description { margin: 1rem 0; font-size: 1.0625rem; }
+  .peter-pan-description p { max-width: none; }
+  .peter-pan-description br { display: none; }
+  .peter-pan .project-badges { height: 14rem; margin-top: 3.5rem; }
+  .peter-pan-silhouette { left: 3%; top: 12%; width: auto; height: 76%; }
+}

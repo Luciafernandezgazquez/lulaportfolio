@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import './ProjectSlideshow.css'
 
 export default function ProjectSlideshow({ title, slides }) {
   const [step, setStep] = useState(0)

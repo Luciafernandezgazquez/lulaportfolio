@@ -61,4 +61,50 @@ Komvida is available at /projects/komvida from its central carousel card. Its ex
 
 The catalogue entry references src/data/komvida.js for slide descriptions, mockups and editorial copy. ProjectSlideshow supports keyboard, click and touch navigation. It mounts the current image and immediate neighbours, keeps a fixed aspect ratio, and respects reduced motion. The Komvida page uses the two-column image grid and project-specific blue-grey copy. The billboard asset was recovered from page 2 of the original Komvida brand manual because the supplied 04 mockup JPEG was a single pixel.
 
-Pamí, Wilder, Peter Pan, On Bloom, Starbucks and STAP detail pages remain pending.
+### PaMí
+
+PaMí is available at /projects/pami from its carousel card, with its own Vercel rewrite for direct requests and refreshes. src/pages/Pami.jsx and Pami.css compose the page from src/data/pami.js: main artwork and year, the synchronized label slideshow beside the vertical Label Design heading, the description, the front and back bottle compositions, and the Branding and Packaging badges. The page passes its own categories to ProjectLayout, so the carousel keeps its existing Branding label.
+
+Sizing follows Komvida. The editorial column is 83% of the content width, capped so the header and 16:9 artwork fit the first viewport. Every measurement from the 1440 px design (1320 px column) is expressed in --px, one design pixel at the rendered column width, via container query units. At 1440 × 900 each element sits within 1–2 px of the design scaled to that column. Copy stays at 18 px with the same line breaks as the design.
+
+ImagePairSlideshow keeps all three label pairs mounted and drives the front and back frames from one shared index. Every 3 seconds it decodes both upcoming images, then changes the index, so both labels swap in the same frame with no transition or blank frame. Hover never pauses it. Controls appear on hover or focus: previous, pause/resume and next, plus arrow keys. Reduced motion disables autoplay but keeps manual navigation.
+
+All page images are served from public/images/pami with lowercase ASCII names: pami-main-artwork.jpg, pami-label-{red,white,rose}-{front,back}.jpg and pami-bottles-{front,back}-{900,1800}.png. The accented PAMÍ_PROJECT folder can be requested in two Unicode spellings, and Safari failed to load images from it. The originals stay in public/PAMÍ_PROJECT.
+
+The bottle mockups are 18 MB, 11673 × 8253 px PNGs. The web copies are transparent PNGs at 900 and 1800 px. AVIF was dropped because Chrome decodes large macOS-encoded AVIFs with transparency as fully transparent. Both use the same symmetric crop (x 2436–9236, y 900–7350), and CSS margins restore the remaining canvas spacing.
+
+The original green PaMí artwork is not in the project. pami-main-artwork.jpg is an interim crop from the design screenshot, excluding its drop shadow. Replace it with the original export of the same name.
+
+Every page image has a max-height of the viewport minus the header, with object-fit: contain. Label frames take their size from their first image rather than a fixed ratio.
+
+### Wilder
+
+Wilder is available at /projects/wilder from its carousel card, with its own Vercel rewrite. src/pages/Wilder.jsx and Wilder.css compose it from src/data/wilder.js. It uses the same 83% editorial column and --px design units as PaMí. Inside the two research columns, --col is one design pixel of a 640 px column, so the scattered sketch layout scales as a unit on mobile.
+
+- Hero: WILDER_SLIDESHOW6.
+- Intro: the poster beside the copy, the year and the trimmed social mockup.
+- Slides: ProjectSlideshow rotates WILDER_SLIDESHOW1, 2, 3 and 4. WILDER_SLIDESHOW5 (Spatial Experience) is static. The updated slide files are matched to their slots by content, not number, and their URLs carry a ?v=2 cache-busting query.
+- Sketches: five sketches scale to 1.06 on hover, each with its zone dot.
+- AI images: CrossfadeSlideshow fades between them every 3 seconds.
+- Floor plan: the legend and plan, with the plan shown in multiply blend so its white background takes the page colour.
+
+Zone colours are shared by the legend and the sketch dots. The flower-grid sketch (IMG_7652) is anchored to the yellow dot, which appears on its own in the design.
+
+Web copies with lowercase ASCII names live in public/images/wilder. Originals stay in public/WILDER_PROJECT. The floor plan came from ~/Downloads (floorplan-correctie-def-crop-blowup-756x1551-aangepast-628x1288.jpg).
+
+ProjectSlideshow now imports its own ProjectSlideshow.css. Komvida.css keeps only Komvida’s slideshow size, scoped to .komvida.
+
+### Peter Pan
+
+Peter Pan is available at /projects/peter-pan from its carousel card, with its own Vercel rewrite. src/pages/PeterPan.jsx and PeterPan.css compose it from src/data/peterPan.js. Every image is static. The page is a size container, so --px (one design pixel of the 83% editorial column, capped by the hero's aspect ratio) also sizes the full-bleed footer band.
+
+- Hero: PETER_PAN1.
+- Second row: PETER_PAN2 (poster and small cover) and PETER_PAN3 (gradient circle) at their design positions, with 2026 at the bottom right.
+- Grid: PETER_PAN5 (open spreads), PETER_PAN4 (stacked books), the description centred beside PETER_PAN6 (floating books).
+- Footer: an edge-to-edge band in #95BFE7, the background colour of PETER_PAN7, with the silhouette trimmed from that image and an outlined white Editorial pill.
+
+ProjectLayout accepts optional footerArt, and ProjectParagraphs supports { br: true } for a forced line break. The design breaks before “the fear of growing up”; on mobile that break is hidden.
+
+Web copies with lowercase ASCII names live in public/images/peter-pan. Originals stay in public/PETERPAN_PROJECT. PNGs are trimmed only to their visible content or flat background.
+
+On Bloom, Starbucks and STAP detail pages remain pending.
