@@ -45,15 +45,31 @@
   border: 0;
   border-bottom: 1px solid currentColor;
 }
-.project-categories button:is(:hover, :focus-visible) { font-weight: 700; }
-.project-categories span {
+.category-label {
+  transition: transform 220ms ease-in-out;
+}
+.category-arrow {
   width: 1.6em;
   aspect-ratio: 1;
-  border: 2px solid;
+  border: 1px solid var(--color-primary);
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-size: 0.62em;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  transition: transform 220ms ease-in-out, color 220ms ease-in-out, background-color 220ms ease-in-out;
+}
+.project-categories button:is(:hover, :focus-visible) .category-arrow {
+  color: var(--color-primary);
+  background-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-categories button:is(:hover, :focus-visible) .category-label { transform: translateX(12px); }
+  .project-categories button:is(:hover, :focus-visible) .category-arrow { transform: translateX(-12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-label, .category-arrow { transition: none; }
 }
 .projects h1, .projects h2 {
   font-size: var(--headline);
@@ -253,4 +269,36 @@ html.scrolling-to-contact:has(.projects) { scroll-snap-type: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel-motion { display: none; }
+}
+
+.carousel-labels {
+  --pill-width: clamp(6.75rem, 11.74vw, 11rem);
+  --pill-gap: clamp(0.875rem, 3.3vw, 3rem);
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 0.44681em + min(4vw, 6vh));
+  height: calc(var(--pill-width) * 39 / 169);
+  pointer-events: none;
+}
+.carousel-label {
+  position: absolute;
+  left: calc(var(--pill-width) / -2);
+  width: var(--pill-width);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--pill-width) * 20 / 169);
+  line-height: 1;
+  transition: left 200ms ease-in-out, opacity 200ms ease-in-out;
+}
+.carousel-label[data-position='left'] { left: calc(-1 * var(--pill-width) - var(--pill-gap) / 2); }
+.carousel-label[data-position='right'] { left: calc(var(--pill-gap) / 2); }
+.carousel-label[aria-hidden='true'] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .carousel-label { transition: none; }
 }

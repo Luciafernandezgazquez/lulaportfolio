@@ -49,8 +49,8 @@ Native links connect Home and About. The Vercel rewrite serves the React entry p
 
 The shared navigation connects Home, About and Projects. A scoped Vercel rewrite serves direct visits to /projects. The introduction, carousel and contact section follow the long desktop composition and stack on narrow viewports.
 
-The project catalogue in src/data/projects.js stores the seven supplied artworks in filename order. Category and detail page paths are pending. The initial selection is the fourth card, matching the middle capsule in the reference. All cards preserve the original 940 × 840 composition.
+The project catalogue in src/data/projects.js stores the seven supplied artworks in filename order. Each project lists its assigned categories. Detail page paths are pending. The initial selection is the fourth card, matching the middle capsule in the reference. All cards preserve the original 940 × 840 composition.
 
 ProjectCarousel tracks one fractional position outside React. Perspective, horizontal distance, depth and inward rotation follow that position. Repeated slots wrap beyond the visible stage. Mouse and touch dragging track directly, then settle to the nearest project. Neighbour clicks, keyboard arrows and indicators share the same 560 ms ease-out. Reduced motion snaps directly. The browser retains vertical touch scrolling.
 
-Category assignments, social profile URLs, and individual pages are pending. The contact form validates required fields and email, then posts to the Portfolio Formspree endpoint with inline delivery feedback. The email and phone links work independently.
+Individual pages are pending. The carousel displays the nearest project’s category artwork from public/Buttons, keeping shared labels mounted between projects. The contact form validates required fields and email, then posts to the Portfolio Formspree endpoint with inline delivery feedback. The email and phone links work independently.

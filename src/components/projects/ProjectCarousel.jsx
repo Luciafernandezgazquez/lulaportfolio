@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import ProjectCategoryLabels from './ProjectCategoryLabels.jsx'
+import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { projects } from '../../data/projects.js'
 
 const count = projects.length
@@ -27,23 +28,26 @@ function CarouselIndicators({ active, select }) {
   </div>
 }
 
-export default function ProjectCarousel() {
+export default function ProjectCarousel({ ref }) {
   const stage = useRef(null)
   const controls = useRef(null)
   const [active, setActive] = useState(start)
 
   const [paused, setPaused] = useState(false)
 
+  useImperativeHandle(ref, () => ({ navigate: id => controls.current.navigate(id) }), [])
+
   useLayoutEffect(() => {
     const scene = stage.current
     const section = scene.parentElement
-    const cards = [...scene.children]
+    const cards = [...scene.querySelectorAll('.project-card')]
     const shadows = cards.map(card => card.querySelector('.card-ground-shadow'))
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let position = start, activeIndex = start
     let frame = 0, lastTime = null
     let drag = null, snap = null, speed = 0
     let visible = false, keyboardFocus = false, userPaused = false
+    let categoryNavigation = false, holdTimer = 0
     let cardWidth, perspective, stageWidth
 
     function paint() {
@@ -84,7 +88,7 @@ export default function ProjectCarousel() {
     }
 
     function canDrift() {
-      return !userPaused && !reduced.matches && !keyboardFocus && !drag
+      return !categoryNavigation && !holdTimer && !userPaused && !reduced.matches && !keyboardFocus && !drag
     }
 
     function requestTick() {
@@ -113,13 +117,43 @@ export default function ProjectCarousel() {
       if (!frame) lastTime = null
     }
 
+    function clearHold() {
+      clearTimeout(holdTimer)
+      holdTimer = 0
+    }
+
     function settle(next) {
+      clearHold()
       speed = 0
       snap = { from: position, to: Math.round(next), elapsed: 0 }
       requestTick()
     }
 
     controls.current = {
+      navigate(id) {
+        clearHold()
+        categoryNavigation = true
+        speed = 0
+        snap = null
+        const from = position
+        const to = nearest(projects.findIndex(project => project.id === id), from)
+        return progress => {
+          if (progress === null) {
+            categoryNavigation = false
+            requestTick()
+            return
+          }
+          position = progress === 1 ? to : from + (to - from) * progress
+          paint()
+          if (progress === 1) {
+            categoryNavigation = false
+            holdTimer = window.setTimeout(() => {
+              holdTimer = 0
+              requestTick()
+            }, 3000)
+          }
+        }
+      },
       select: index => settle(nearest(index, position)),
       step: direction => settle((snap?.to ?? Math.round(position)) + direction),
       toggle() {
@@ -131,6 +165,7 @@ export default function ProjectCarousel() {
     }
     function down(e) {
       if (!e.isPrimary || e.button !== 0) return
+      clearHold()
       speed = 0
       snap = null
       drag = { id: e.pointerId, x: e.clientX, from: position, moved: false,
@@ -161,7 +196,7 @@ export default function ProjectCarousel() {
       } else settle(position)
     }
     function syncFocus() {
-      keyboardFocus = section.contains(document.activeElement) &&
+      keyboardFocus = document.activeElement !== section && section.contains(document.activeElement) &&
         document.activeElement.matches(':focus-visible')
       requestTick()
     }
@@ -203,6 +238,7 @@ export default function ProjectCarousel() {
     const listeners = { pointerdown: down, pointermove: move, pointerup: end, lostpointercapture: end, pointercancel: end }
     for (const [name, fn] of Object.entries(listeners)) scene.addEventListener(name, fn)
     return () => {
+      clearHold()
       observer.disconnect()
       visibility.disconnect()
       for (const [element, name, fn] of events) element.removeEventListener(name, fn)
@@ -212,7 +248,7 @@ export default function ProjectCarousel() {
     }
   }, [])
 
-  return <section className="carousel" aria-label="Featured projects" aria-roledescription="carousel"
+  return <section id="projects-carousel" tabIndex={-1} className="carousel" aria-label="Featured projects" aria-roledescription="carousel"
     onKeyDown={e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
@@ -220,6 +256,7 @@ export default function ProjectCarousel() {
       }
     }}>
     <div className="carousel-stage" ref={stage} tabIndex={0} role="group" aria-label="Project cards. Use left and right arrow keys.">
+      <ProjectCategoryLabels categories={projects[active].categories} />
       {track.map((project, i) => <ProjectCard key={i} project={project} slot={i} />)}
     </div>
     <div className="carousel-controls">

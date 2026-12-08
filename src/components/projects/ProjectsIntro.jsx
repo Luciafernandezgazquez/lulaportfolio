@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import ArrowLink from './ArrowLink.jsx'
 
+const destinations = { Branding: 'komvida', Editorial: 'peter-pan', 'UX/UI': 'stap' }
+
 function CategoryNavigation({ onSelect }) {
   return <nav className="project-categories" aria-label="Project categories">
-    {['Branding', 'Editorial', 'UX/UI'].map(category =>
-      <button type="button" key={category} aria-disabled={!onSelect} onClick={() => onSelect?.(category)}>
-        {category}<span aria-hidden="true">➜</span>
+    {Object.entries(destinations).map(([category, id]) =>
+      <button type="button" key={category} onClick={() => onSelect(id)}>
+        <span className="category-label">{category}</span>
+        <span className="category-arrow" aria-hidden="true">➜</span>
       </button>)}
   </nav>
 }
@@ -23,25 +26,26 @@ function SocialLinks() {
   </div>
 }
 
-export default function ProjectsIntro() {
+export default function ProjectsIntro({ carousel }) {
   const cancelScroll = useRef(null)
   useEffect(() => () => cancelScroll.current?.(), [])
 
-  function scrollToContact(event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    const contact = document.getElementById('contact')
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!contact || reduced.matches) return
-
-    event.preventDefault()
+  function scrollToSection(id, projectId) {
     cancelScroll.current?.()
+    const section = document.getElementById(id)
+    const updateCarousel = projectId ? carousel.current.navigate(projectId) : null
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const root = document.documentElement
     const start = window.scrollY
-    const distance = contact.getBoundingClientRect().top
+    const distance = section.getBoundingClientRect().top
     const began = performance.now()
     const listeners = new AbortController()
     let frame
     function stop() {
+      updateCarousel?.(null)
+      cleanup()
+    }
+    function cleanup() {
       cancelAnimationFrame(frame)
       root.classList.remove('scrolling-to-contact')
       listeners.abort()
@@ -54,23 +58,28 @@ export default function ProjectsIntro() {
     }
     reduced.addEventListener('change', stop, { signal: listeners.signal })
     function advance(time) {
-      const t = Math.min(1, Math.max(0, (time - began) / 1100))
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (time - began) / 1100))
       const eased = t * t * (3 - 2 * t)
+      updateCarousel?.(eased)
       window.scrollTo({ top: start + distance * eased, behavior: 'instant' })
       if (t < 1) frame = requestAnimationFrame(advance)
       else {
-        if (location.hash !== '#contact') history.pushState(null, '', '#contact')
-        contact.focus({ preventScroll: true })
-        stop()
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id)
+        section.focus({ preventScroll: true })
+        cleanup()
       }
     }
     frame = requestAnimationFrame(advance)
   }
 
   return <div className="projects-intro">
-    <CategoryNavigation />
+    <CategoryNavigation onSelect={id => scrollToSection('projects-carousel', id)} />
     <h1><span>Welcome</span>to my portfolio. Here<br/>you’ll find a selection<br/>of my work.</h1>
-    <div className="intro-contact"><ArrowLink href="#contact" onClick={scrollToContact}>Contact</ArrowLink><SocialLinks /></div>
+    <div className="intro-contact"><ArrowLink href="#contact" onClick={event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      scrollToSection('contact')
+    }}>Contact</ArrowLink><SocialLinks /></div>
     <time dateTime="2026">2026</time>
   </div>
 }
