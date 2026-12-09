@@ -39,9 +39,12 @@ export default function ProjectCarousel({ ref }) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const narrow = matchMedia('(max-width: 700px)')
     const cards = [...scene.querySelectorAll('.wheel-card')].map((el, index) => ({
-      el, index, inner: el.querySelector('.wheel-card-inner'), flip: '', state: 'wheel', bias: 0, slot: index, t0: 0,
-      from: null, shown: null,
+      el, index, inner: el.querySelector('.wheel-card-inner'), shadow: el.querySelector('.wheel-card-shadow'),
+      sheen: el.querySelector('.wheel-card-sheen'), light: el.querySelector('.wheel-card-sheen > span'),
+      flip: '', state: 'wheel', bias: 0, slot: index, t0: 0, from: null, shown: null, tiltX: 0, tiltY: 0,
     }))
+    // The hover tilt only exists for a mouse or trackpad, and not with reduced motion.
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
     const ring = [...cards]
     let pos = 0, target = 0
     let mobile = narrow.matches
@@ -50,23 +53,28 @@ export default function ProjectCarousel({ ref }) {
     let drag = null, pending = null, chosenCard = null, navigating = false
     let snapTimer = 0, wheelDirection = 0, wheelTotal = 0, wheelLock = 0, stepFade = null
     let activeIndex = 0, chosenIndex = null, labelKey = ''
+    let perspective = 1400, hover = null, wheelRight = 0, chosenX = 0
 
     const nearest = card => target + wrap(ring.indexOf(card) - target, ring.length)
     const centreCard = () => ring[mod(Math.round(pos), ring.length)]
 
+    // Depth: the active card comes forward, the others go back and turn on the Y axis to face
+    // the middle, and their shadow (lift, 1 to 0) shrinks.
+    const depthAt = distance => cardWidth * (0.28 - 0.42 * Math.min(distance, 3))
     function slotPose(offset) {
       const distance = Math.abs(offset)
+      const depth = { z: depthAt(distance), opacity: opacityAt(distance), lift: clamp(1 - distance, 0, 1) }
       if (mobile) {
-        return { x: width / 2 + cardWidth * (0.86 * offset - 0.02 * offset * distance),
-          y: centreY + cardWidth * 0.07 * offset * offset, rot: 7 * offset, opacity: opacityAt(distance) }
+        return { ...depth, x: width / 2 + cardWidth * (0.86 * offset - 0.02 * offset * distance),
+          y: centreY + cardWidth * 0.07 * offset * offset, rot: 7 * offset, turn: -14 * clamp(offset, -2.5, 2.5) }
       }
       // Measured from the design: the first neighbours sit 0.30 cards in and 0.54 cards up or
       // down, the second ones 0.84 in and 1.04 away.
-      return { x: centreX - cardWidth * 0.304 * distance ** 1.47,
+      return { ...depth, x: centreX - cardWidth * 0.304 * distance ** 1.47,
         y: centreY + cardWidth * (0.545 * offset - 0.018 * offset * distance),
-        rot: 12 * offset, opacity: opacityAt(distance) }
+        rot: 12 * offset, turn: 14 * Math.min(distance, 2.5) }
     }
-    const chosenPose = () => ({ x: width * 0.7674, y: centreY, rot: 0, opacity: 1 })
+    const chosenPose = () => ({ x: chosenX, y: centreY, z: 0, rot: 0, turn: 0, opacity: 1, lift: 0.8 })
 
     function placeLabels() {
       const shown = chosenCard ?? centreCard()
@@ -81,12 +89,15 @@ export default function ProjectCarousel({ ref }) {
       let x, y
       if (mobile) {
         x = width / 2 - centred
-        y = centreY + cardHeight / 2 + cardWidth * 0.16 + pillHeight / 2
+        y = centreY + cardHeight / 2 + cardWidth * 0.26 + pillHeight / 2
         scene.style.setProperty('--open-y', `${y + pillHeight / 2 + 16}px`)
       } else {
-        // Before a choice the tag sits beside the active card with its lower edge at the card's
-        // centre; afterwards it moves halfway between the wheel and the chosen card.
-        x = chosenCard ? width / 2 - centred : centreX + cardWidth / 2 + cardWidth * 57 / 280 + pill / 2
+        // Before a choice the tag is centred on the screen; afterwards it sits halfway between
+        // the wheel and the chosen card. Either way it stays at least 24px clear of the wheel.
+        const chosenLeft = chosenX - cardWidth / 2
+        const middle = chosenCard ? (wheelRight + chosenLeft) / 2 : width / 2
+        const groupHalf = paired ? pill + gap / 2 : pill / 2
+        x = Math.max(middle, wheelRight + 24 + groupHalf) - centred
         y = centreY - pillHeight / 2
       }
       scene.style.setProperty('--tag-x', `${x}px`)
@@ -104,11 +115,22 @@ export default function ProjectCarousel({ ref }) {
       placeLabels()
     }
 
-    function apply(card, pose, rotateY, scale, opacity, z) {
-      card.el.style.transform = `translate3d(${pose.x - cardWidth / 2}px, ${pose.y - cardHeight / 2}px, 0) rotate(${pose.rot}deg)`
-      // The turn happens on an inner layer: the card's own opacity would flatten it and hide the back.
-      const flip = rotateY || scale !== 1 ? `perspective(${cardWidth * 4}px) rotateY(${rotateY}deg) scale(${scale})` : ''
+    function apply(card, pose, rotateY, opacity, z) {
+      card.el.style.transform = `translate3d(${pose.x - cardWidth / 2}px, ${pose.y - cardHeight / 2}px, ${pose.z}px) ` +
+        `rotateY(${pose.turn}deg) rotate(${pose.rot}deg)`
+      // The flip and the hover tilt happen on an inner layer: the card's own opacity would
+      // flatten it and hide the back.
+      const tilted = card.tiltX || card.tiltY
+      const flip = rotateY || tilted
+        ? `perspective(${cardWidth * 4}px) rotateX(${card.tiltX}deg) rotateY(${rotateY + card.tiltY}deg)` : ''
       if (flip !== card.flip) card.inner.style.transform = card.flip = flip
+      // The shadow grows with the lift, and fades out while the card is turned over in the flip.
+      const lift = pose.lift, edge = Math.max(0, Math.cos(rotateY * Math.PI / 180)) ** 2
+      card.shadow.style.opacity = String((0.3 + 0.7 * lift) * edge)
+      card.shadow.style.transform = `translate3d(0, ${cardWidth * (0.015 + 0.045 * lift)}px, 0) scale(${0.9 + 0.08 * lift})`
+      const shine = tilted ? Math.min(1, Math.hypot(card.tiltX, card.tiltY) / 5) : 0
+      card.sheen.style.opacity = String(shine)
+      if (shine) card.light.style.transform = `translate(${card.tiltY * 3}%, ${-card.tiltX * 3}%)`
       card.el.style.opacity = String(opacity)
       card.el.style.zIndex = String(z)
       const shown = opacity > 0.01
@@ -127,9 +149,9 @@ export default function ProjectCarousel({ ref }) {
       for (const card of cards) {
         if (card.state === 'wheel') {
           const pose = slotPose(card.slot)
-          apply(card, pose, 0, 1, pose.opacity * wheelFade, 100 - Math.round(Math.abs(card.slot) * 10))
+          apply(card, pose, 0, pose.opacity * wheelFade, 100 - Math.round(Math.abs(card.slot) * 10))
         } else if (card.state === 'chosen') {
-          apply(card, chosenPose(), 0, 1, 1, 300)
+          apply(card, chosenPose(), 0, 1, 300)
         } else {
           const outbound = card.state === 'out'
           const duration = reduced.matches ? fadeTime : flightTime
@@ -140,13 +162,15 @@ export default function ProjectCarousel({ ref }) {
           if (reduced.matches) {
             // No flip: fade out where it was, fade in where it lands.
             const first = progress < 0.5
-            apply(card, first ? start : end, 0, 1,
+            apply(card, first ? start : end, 0,
               (first ? start.opacity : end.opacity) * Math.abs(1 - 2 * progress), outbound ? 400 : 99)
           } else {
+            // The card rises towards the viewer halfway through its flight.
             const e = ease(progress)
-            const pose = { x: lerp(start.x, end.x, e), y: lerp(start.y, end.y, e), rot: lerp(start.rot, end.rot, e) }
-            apply(card, pose, outbound ? 360 * e : -360 * e, 1 + 0.08 * Math.sin(Math.PI * e),
-              lerp(start.opacity, end.opacity, e), 400)
+            const pose = { x: lerp(start.x, end.x, e), y: lerp(start.y, end.y, e), rot: lerp(start.rot, end.rot, e),
+              z: lerp(start.z, end.z, e) + cardWidth * 0.6 * Math.sin(Math.PI * e), turn: lerp(start.turn, end.turn, e),
+              lift: lerp(start.lift, end.lift, e) }
+            apply(card, pose, outbound ? 360 * e : -360 * e, lerp(start.opacity, end.opacity, e), 400)
           }
           if (progress === 1) card.state = outbound ? 'chosen' : 'wheel'
         }
@@ -231,7 +255,9 @@ export default function ProjectCarousel({ ref }) {
 
     function busy() {
       return pos !== target || navigating || pending || stepFade ||
-        cards.some(card => card.bias || card.state === 'out' || card.state === 'back')
+        cards.some(card => card.bias || card.state === 'out' || card.state === 'back' ||
+          Math.abs(card.tiltX - (hover?.card === card ? hover.x : 0)) > 0.01 ||
+          Math.abs(card.tiltY - (hover?.card === card ? hover.y : 0)) > 0.01)
     }
 
     function requestTick() {
@@ -258,9 +284,15 @@ export default function ProjectCarousel({ ref }) {
         pos += (target - pos) * (1 - Math.exp(-dt / 110))
         if (Math.abs(target - pos) < 0.0005) pos = target
       }
+      const tiltEase = 1 - Math.exp(-dt / 120)
       for (const card of cards) {
         card.bias *= Math.exp(-dt / 150)
         if (Math.abs(card.bias) < 0.0005) card.bias = 0
+        const aimed = hover?.card === card && card.state === 'wheel' && card === centreCard()
+        card.tiltX += ((aimed ? hover.x : 0) - card.tiltX) * tiltEase
+        card.tiltY += ((aimed ? hover.y : 0) - card.tiltY) * tiltEase
+        if (Math.abs(card.tiltX) < 0.01 && !aimed) card.tiltX = 0
+        if (Math.abs(card.tiltY) < 0.01 && !aimed) card.tiltY = 0
       }
       if (pending && !drag && Math.abs(target - pos) < 0.04) {
         launch(pending, now)
@@ -290,6 +322,14 @@ export default function ProjectCarousel({ ref }) {
       cardHeight = cardWidth * 840 / 940
       centreX = mobile ? width / 2 : width * 0.1257 + cardWidth / 2
       centreY = mobile ? height * 0.44 : height / 2
+      perspective = clamp(cardWidth * 5.3, 1200, 1600)
+      scene.style.perspective = `${perspective}px`
+      scene.style.perspectiveOrigin = `${centreX}px ${centreY}px`
+      // The chosen card sits where the design puts it, unless a narrow screen leaves too little
+      // room between it and the wheel for two tags.
+      const pill = labels.querySelector('.carousel-label')?.offsetWidth ?? 0
+      wheelRight = centreX + cardWidth / 2 * perspective / (perspective - depthAt(0))
+      chosenX = Math.max(width * 0.7674, wheelRight + 48 + pill * 2.28 + cardWidth / 2)
       labelKey = ''
       paint(performance.now())
     }
@@ -341,7 +381,27 @@ export default function ProjectCarousel({ ref }) {
       if (!drag.locked) section.setPointerCapture(event.pointerId)
     }
 
+    // The active card tilts towards the cursor, at most 8 degrees.
+    function aim(event) {
+      const element = event.target.closest?.('.wheel-card')
+      const card = element && cards[element.dataset.index]
+      if (drag || navigating || reduced.matches || !finePointer.matches || event.pointerType !== 'mouse' ||
+        !card || card !== centreCard() || card.state !== 'wheel') {
+        if (hover) {
+          hover = null
+          requestTick()
+        }
+        return
+      }
+      const box = element.getBoundingClientRect()
+      const across = clamp((event.clientX - box.left) / box.width * 2 - 1, -1, 1)
+      const down = clamp((event.clientY - box.top) / box.height * 2 - 1, -1, 1)
+      hover = { card, x: -down * 8, y: across * 8 }
+      requestTick()
+    }
+
     function move(event) {
+      aim(event)
       if (drag?.id !== event.pointerId || drag.locked) return
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y
       if (!drag.moved && Math.hypot(dx, dy) < 6) return
@@ -433,6 +493,7 @@ export default function ProjectCarousel({ ref }) {
     const listeners = [
       [section, 'wheel', onWheel, { passive: false }], [section, 'pointerdown', down],
       [section, 'pointermove', move], [section, 'pointerup', end], [section, 'pointercancel', end],
+      [section, 'pointerleave', aim],
       [section, 'keydown', onKey], [document, 'keydown', onEscape], [narrow, 'change', measure],
       [reduced, 'change', () => { stepFade = null; requestTick() }],
     ]
@@ -454,9 +515,11 @@ export default function ProjectCarousel({ ref }) {
         aria-label={chosen === i ? format(t.openProject, { title: project.title }) : project.title}
         onClick={event => { if (event.detail === 0) controls.current.activate(i, event) }}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) controls.current.focus(i) }}>
+        <span className="wheel-card-shadow" aria-hidden="true" />
         <span className="wheel-card-lift">
           <span className="wheel-card-inner">
             <img src={project.image} width="940" height="840" alt="" draggable="false" />
+            <span className="wheel-card-sheen" aria-hidden="true"><span /></span>
             <span className="wheel-card-back" aria-hidden="true" />
           </span>
         </span>

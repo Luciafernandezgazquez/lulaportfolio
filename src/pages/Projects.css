@@ -110,6 +110,11 @@
   position: absolute;
   inset: 0;
   font-size: min(19.44vw, 29.5vh, 420px);
+  /* The wheel is a real 3D scene; ProjectCarousel.jsx sets the perspective from the card size. */
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  /* Cards pushed back sit behind the stage's own plane: let clicks pass through it to them. */
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -127,6 +132,7 @@
   will-change: transform, opacity;
   touch-action: none;
   cursor: var(--cursor-hover);
+  pointer-events: auto;
 }
 .wheel-card-lift, .wheel-card-inner {
   position: absolute;
@@ -147,6 +153,36 @@
   pointer-events: none;
 }
 .wheel-card img { display: block; }
+/* A soft shadow in a darker tone of the page background. ProjectCarousel.jsx makes it larger
+   and stronger for the card in front, smaller and fainter for the cards further back. */
+.wheel-card-shadow {
+  --shadow-tone: color-mix(in srgb, var(--color-background) 52%, #000);
+  position: absolute;
+  /* Kept inside the card's outline even when moved down; only the blur shows around it. */
+  inset: 2% 3% 9%;
+  border-radius: inherit;
+  box-shadow:
+    0 0.1em 0.26em 0.01em color-mix(in srgb, var(--shadow-tone) 38%, transparent),
+    0 0.04em 0.07em 0.01em color-mix(in srgb, var(--shadow-tone) 22%, transparent);
+  pointer-events: none;
+}
+/* The light that moves across the active card when the cursor tilts it. */
+.wheel-card-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.wheel-card-sheen > span {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 32%), rgb(255 255 255 / 8%) 22%, transparent 42%);
+  mix-blend-mode: soft-light;
+}
 /* What shows while the card turns over. */
 .wheel-card-back { background: var(--color-primary); transform: rotateY(180deg); }
 /* The chosen card opens its project: a slight lift says it can be clicked. */
@@ -219,6 +255,7 @@
     color: var(--color-primary);
     transform: translateX(-50%);
     cursor: var(--cursor-hover);
+    pointer-events: auto;
     animation: wheel-fade-in 300ms ease-out;
   }
 
