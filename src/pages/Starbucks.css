@@ -43,9 +43,10 @@
 @media (max-width: 760px) {
   .starbucks { --editorial-width: 100cqw; }
   .starbucks-content .starbucks-hero { display: none; }
-  .starbucks-posters { display: grid; gap: 1rem; }
+  /* The three posters side by side at one height, as in the desktop hero. */
+  .starbucks-posters { display: flex; gap: 7px; }
+  .starbucks-posters picture { display: block; flex-basis: 0; min-width: 0; }
   .starbucks-posters img { width: 100%; }
-  .starbucks-posters picture { display: block; }
   .starbucks-intro { flex-direction: column; margin-top: 3rem; }
   .starbucks-content .starbucks-cups { width: 80%; margin: 0 auto; }
   .starbucks-text { padding-top: 0; margin-top: 2rem; font-size: 1.0625rem; }
@@ -53,6 +54,7 @@
   .starbucks-description br { display: none; }
   .starbucks-text time { margin: 1.2em 0 0; }
   .starbucks-content .starbucks-wall { width: 100%; margin-top: 3rem; }
-  .starbucks-illustrations { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3rem; }
+  /* The illustration row keeps its desktop layout, scaled to the screen. */
+  .starbucks-illustrations { margin-top: 3rem; }
   .starbucks .project-badges { margin-top: 3rem; }
 }

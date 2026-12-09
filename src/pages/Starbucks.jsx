@@ -5,7 +5,8 @@ import Cup3D from '../components/projects/Cup3D.jsx'
 import './Starbucks.css'
 
 
-// The hero shows the three posters in one row; narrow screens stack them instead. A blank
+// Wide screens show the hero as one image; narrow screens rebuild the same row from the three
+// posters, each as wide as its shape needs so all three share one height. A blank
 // source for the hidden layout stops the browser downloading images it will not show.
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 const NARROW = '(max-width: 760px)'
@@ -22,7 +23,7 @@ export default function Starbucks() {
         <img {...hero} fetchPriority="high" draggable="false" />
       </picture>
       <div className="starbucks-posters">
-        {posters.map(poster => <picture key={poster.src}>
+        {posters.map(poster => <picture key={poster.src} style={{ flexGrow: poster.width / poster.height }}>
           <source media={WIDE} srcSet={BLANK} />
           <img {...poster} draggable="false" />
         </picture>)}
