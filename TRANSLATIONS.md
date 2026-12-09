@@ -85,10 +85,9 @@ Generated from `src/i18n/en.js` and `src/i18n/es.js` (edit those files, not this
 | instagram | Instagram profile (opens in a new tab) | Perfil de Instagram (se abre en una pestaña nueva) |
 | linkedin | LinkedIn profile (opens in a new tab) | Perfil de LinkedIn (se abre en una pestaña nueva) |
 | carousel › label | Featured projects | Proyectos destacados |
-| carousel › cards | Project cards. Use left and right arrow keys. | Tarjetas de proyectos. Usa las flechas izquierda y derecha. |
-| carousel › select | Select project | Elige un proyecto |
-| carousel › pause | Pause automatic movement | Pausar el movimiento automático |
-| carousel › resume | Resume automatic movement | Reanudar el movimiento automático |
+| carousel › wheel | Project wheel. Use the arrow keys to turn it, Enter to choose a project and Esc to put it back. | Rueda de proyectos. Usa las flechas para girarla, Enter para elegir un proyecto y Esc para devolverlo. |
+| carousel › open | Open project | Abrir proyecto |
+| carousel › openProject | Open the {title} project | Abrir el proyecto {title} |
 
 ## Contact section
 

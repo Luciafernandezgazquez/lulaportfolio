@@ -60,12 +60,12 @@ export default {
     contact: 'Contact',
     instagram: 'Instagram profile (opens in a new tab)',
     linkedin: 'LinkedIn profile (opens in a new tab)',
+    // The project wheel. {title} is the project name.
     carousel: {
       label: 'Featured projects',
-      cards: 'Project cards. Use left and right arrow keys.',
-      select: 'Select project',
-      pause: 'Pause automatic movement',
-      resume: 'Resume automatic movement',
+      wheel: 'Project wheel. Use the arrow keys to turn it, Enter to choose a project and Esc to put it back.',
+      open: 'Open project',
+      openProject: 'Open the {title} project',
     },
   },
 

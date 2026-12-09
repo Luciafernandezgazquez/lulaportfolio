@@ -63,12 +63,12 @@ export default {
     contact: 'Contacto',
     instagram: 'Perfil de Instagram (se abre en una pestaña nueva)',
     linkedin: 'Perfil de LinkedIn (se abre en una pestaña nueva)',
+    // La rueda de proyectos. {title} es el nombre del proyecto.
     carousel: {
       label: 'Proyectos destacados',
-      cards: 'Tarjetas de proyectos. Usa las flechas izquierda y derecha.',
-      select: 'Elige un proyecto',
-      pause: 'Pausar el movimiento automático',
-      resume: 'Reanudar el movimiento automático',
+      wheel: 'Rueda de proyectos. Usa las flechas para girarla, Enter para elegir un proyecto y Esc para devolverlo.',
+      open: 'Abrir proyecto',
+      openProject: 'Abrir el proyecto {title}',
     },
   },
 
