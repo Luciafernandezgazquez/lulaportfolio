@@ -1,0 +1,91 @@
+/*
+  Measurements come from the 1440 px STAP design (1320 px editorial column).
+  As on the other project pages, the column renders at 83% of the content width, capped so
+  the header and hero fit the first viewport. --px is one design pixel.
+*/
+.stap {
+  --project-ink: #5a617e;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  --editorial-width: min(83cqw, calc(var(--available-height) * 2400 / 1339));
+  --px: calc(var(--editorial-width) / 1320);
+  container-type: inline-size;
+  padding-bottom: calc(124 * var(--px));
+}
+.stap-content {
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+.stap-hero { display: block; width: 100%; height: auto; }
+.stap-year {
+  display: block;
+  margin-top: calc(34 * var(--px) - 0.25em);
+  padding-right: calc(3 * var(--px));
+  text-align: right;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* Video on the left (906 design px); right-aligned text starting 102 px below its top. The pills
+   sit 194 px below the video, or lower if the text runs longer on narrower screens. */
+.stap-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: calc(85 * var(--px) - 0.3em);
+}
+/* The whole video links to the live configurator. */
+.stap-video-link {
+  display: block;
+  flex: none;
+  width: calc(906 * var(--px));
+  margin-bottom: calc(194 * var(--px));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.stap-video-link:focus-visible { outline: 2px solid var(--project-ink); outline-offset: 4px; }
+.stap-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 1084;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) {
+  .stap-video-link:hover .stap-video { transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stap-video { transition: none; }
+}
+.stap-description {
+  padding: calc(102 * var(--px) - 0.22em) calc(6 * var(--px)) 1.5rem 0;
+  text-align: right;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.stap-description p { margin: 0; white-space: nowrap; }
+.stap-description p + p { margin-top: 2.4em; }
+.stap-description p + p + p { margin-top: 1.2em; }
+.stap-description strong { font-weight: 700; }
+
+.stap .project-badges { gap: calc(var(--pill-width) * 108 / 169); margin-top: 0; }
+
+@media (max-width: 760px) {
+  .stap { --editorial-width: 100cqw; padding-bottom: 1rem; }
+  .stap-year { margin-top: 0.75rem; }
+  .stap-intro { flex-direction: column; gap: 0; margin-top: 2rem; }
+  .stap-video-link { width: 100%; margin-bottom: 0; }
+  .stap-description { padding: 2rem 0 0; font-size: 1.0625rem; }
+  .stap-description p { white-space: normal; }
+  .stap-description br { display: none; }
+  .stap-description p + p, .stap-description p + p + p { margin-top: 1.2em; }
+  .stap .project-badges { gap: 1rem; margin-top: 3rem; }
+}

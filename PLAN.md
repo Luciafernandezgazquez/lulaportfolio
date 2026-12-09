@@ -127,4 +127,15 @@ Starbucks is available at /projects/starbucks from its carousel card, with its o
 - An interactive Three.js cup sits on the left, in the static cups mockup's box (src/components/projects/Cup3D.jsx and cupScene.js). It is a tapered paper cup with a rolled rim and a ridged black lid. CUP_PRINT (starbucks-cup-print.webp) is tiled in a staggered pattern and mapped log-polar on the unrolled cone, so the artwork is never stretched. Soft key lighting and a contact shadow match the mockup, and the background stays transparent. The cup turns slowly; dragging or the arrow keys spin it, and it renders only while on screen. Three.js loads as a separate chunk on this page only. Without WebGL, or with reduced motion, the static mockup (STARBUCKS2) is shown instead. The right-aligned text keeps the design's line breaks on wide screens, and 2026 sits level with the bottom of the cups. On narrow screens the text follows the cups.
 - The poster wall (STARBUCKS_3) is centred, followed by the flat illustrations (STARBUCKS_4, 5 and 6: US Open, Fourth of July, Christmas) in a centred row of three.
 
-STAP detail page remains pending.
+### STAP
+
+STAP is available at /projects/stap from its carousel card, with its own Vercel rewrite. src/pages/Stap.jsx and Stap.css compose it from src/data/stap.js, and the media live in public/images/stap.
+- The hero (STAP_1) fits the first viewport, with 2026 right-aligned below it.
+- The configurator recording plays on the left (906 of 1320 design px), through src/components/projects/LoopingVideo.jsx: autoplaying, muted, looping and inline, with no controls. The muted attribute is set directly for iOS.
+  - The MP4 is H.264, 1920 × 1084, about 3 Mbit/s and 8.3 MB, with no audio and its index at the start of the file. The recording's 4 px grey top edge is trimmed.
+  - It is an interim encode made with macOS AVFoundation because ffmpeg was not installed; re-encode with ffmpeg once available. VIDEO_STAP.mov stays in public/STAP_PROJECT as the backup.
+  - The poster is the first frame. Reduced motion shows the configurator's final frame as a still.
+- The video is a link to the live configurator (https://my-lamp-omega.vercel.app), opening in a new tab, with a pointer cursor, a 1.02 hover scale (none with reduced motion) and a focus outline.
+- The right-aligned text keeps the design's line breaks on wide screens, and the UX/UI and 3D pills sit 194 design px below the video. On narrow screens the video goes full width above the text.
+
+All seven project detail pages are built.
