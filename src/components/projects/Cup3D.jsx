@@ -1,3 +1,4 @@
+import { useText } from '../../i18n/index.js'
 import { useEffect, useRef, useState } from 'react'
 import './Cup3D.css'
 
@@ -17,6 +18,7 @@ function webglAvailable() {
 // Interactive 3D cup that turns slowly and can be dragged to spin. Shows `fallback` (the static
 // mockup) when WebGL is unavailable, the scene fails, or the visitor prefers reduced motion.
 export default function Cup3D({ className, printSrc, fallback, label }) {
+  const hint = useText().cup3d.hint
   const container = useRef(null)
   const [reduced, setReduced] = useState(() => matchMedia(REDUCED).matches)
   const [supported] = useState(webglAvailable)
@@ -54,5 +56,5 @@ export default function Cup3D({ className, printSrc, fallback, label }) {
 
   if (!use3D) return <img className={className} {...fallback} loading="lazy" draggable="false" />
   return <div ref={container} className={`${className} cup-3d${ready ? ' is-ready' : ''}`}
-    role="img" aria-label={`${label}. Drag, or use the arrow keys, to turn it.`} tabIndex={0} />
+    role="img" aria-label={`${label}. ${hint}`} tabIndex={0} />
 }

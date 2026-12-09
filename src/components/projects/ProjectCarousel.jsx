@@ -1,3 +1,4 @@
+import { useText } from '../../i18n/index.js'
 import ProjectCategoryLabels from './ProjectCategoryLabels.jsx'
 import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { projects } from '../../data/projects.js'
@@ -20,8 +21,8 @@ function ProjectCard({ project, slot }) {
   )
 }
 
-function CarouselIndicators({ active, select }) {
-  return <div className="carousel-indicators" aria-label="Select project">
+function CarouselIndicators({ active, select, label }) {
+  return <div className="carousel-indicators" aria-label={label}>
     {projects.map(({ id, title }, index) => <button key={id} type="button"
       aria-label={title} aria-current={active === index ? 'true' : undefined}
       onClick={() => select(index)} />)}
@@ -29,6 +30,7 @@ function CarouselIndicators({ active, select }) {
 }
 
 export default function ProjectCarousel({ ref }) {
+  const t = useText().projectsPage.carousel
   const stage = useRef(null)
   const controls = useRef(null)
   const [active, setActive] = useState(start)
@@ -252,7 +254,7 @@ export default function ProjectCarousel({ ref }) {
     }
   }, [])
 
-  return <section id="projects-carousel" tabIndex={-1} className="carousel" aria-label="Featured projects" aria-roledescription="carousel"
+  return <section id="projects-carousel" tabIndex={-1} className="carousel" aria-label={t.label} aria-roledescription="carousel"
     onKeyDown={e => {
       if (e.key === 'Enter' && e.target === stage.current) controls.current.openActive()
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -260,14 +262,14 @@ export default function ProjectCarousel({ ref }) {
         controls.current.step(e.key === 'ArrowLeft' ? -1 : 1)
       }
     }}>
-    <div className="carousel-stage" ref={stage} tabIndex={0} role="group" aria-label="Project cards. Use left and right arrow keys.">
+    <div className="carousel-stage" ref={stage} tabIndex={0} role="group" aria-label={t.cards}>
       <ProjectCategoryLabels categories={projects[active].categories} />
       {track.map((project, i) => <ProjectCard key={i} project={project} slot={i} />)}
     </div>
     <div className="carousel-controls">
-      <CarouselIndicators active={active} select={index => controls.current.select(index)} />
+      <CarouselIndicators active={active} select={index => controls.current.select(index)} label={t.select} />
       <button type="button" className="carousel-motion" onClick={() => controls.current.toggle()}>
-        {paused ? 'Resume automatic movement' : 'Pause automatic movement'}
+        {paused ? t.resume : t.pause}
       </button>
     </div>
   </section>

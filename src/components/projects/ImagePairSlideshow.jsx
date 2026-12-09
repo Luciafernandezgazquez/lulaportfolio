@@ -1,3 +1,4 @@
+import { useText, format } from '../../i18n/index.js'
 import { useEffect, useRef, useState } from 'react'
 
 const sides = ['front', 'back']
@@ -7,6 +8,7 @@ const decodePair = pair => Promise.all(pair.map(image => image.decode()))
 // Every pair stays mounted, so a change only toggles visibility: the browser swaps
 // both images in the same frame, with no reload, transition or blank frame in between.
 export default function ImagePairSlideshow({ title, pairs, size, interval = 3000 }) {
+  const t = useText().slideshow
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -60,19 +62,19 @@ export default function ImagePairSlideshow({ title, pairs, size, interval = 3000
       }
     }}>
     {sides.map((side, sideIndex) => <div key={side} className={`image-pair-frame image-pair-${side}`}>
-      {pairs.map((pair, pairIndex) => <img key={pair.name} src={pair[side].src} alt={pair[side].alt}
+      {pairs.map((pair, pairIndex) => <img key={pair[side].src} src={pair[side].src} alt={pair[side].alt}
         width={size.width} height={size.height} draggable="false" aria-hidden={pairIndex !== index}
         ref={image => { (images.current[pairIndex] ??= [])[sideIndex] = image }} />)}
     </div>)}
     <div className="image-pair-controls">
-      <button type="button" onClick={() => move(-1)} aria-label="Previous label pair">←</button>
+      <button type="button" onClick={() => move(-1)} aria-label={t.previousPair}>←</button>
       {!reduced && <button type="button" onClick={() => setPaused(value => !value)}>
-        {paused ? 'Resume slideshow' : 'Pause slideshow'}
+        {paused ? t.resume : t.pause}
       </button>}
-      <button type="button" onClick={() => move(1)} aria-label="Next label pair">→</button>
+      <button type="button" onClick={() => move(1)} aria-label={t.nextPair}>→</button>
     </div>
     <span className="image-pair-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>
-      {current.name}, {index + 1} of {count}.
+      {format(t.pairStatus, { name: current.name, n: index + 1, total: count })}
     </span>
   </div>
 }

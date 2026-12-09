@@ -1,16 +1,21 @@
 import PortfolioHeader from '../components/PortfolioHeader.jsx'
+import { useText } from '../i18n/index.js'
 import './About.css'
 
+// { place } starts on its own line on wide screens; { keep } never breaks across lines.
+const renderPart = (part, i) => typeof part === 'string' ? part
+  : part.place ? <span key={i} className="about-place">{part.place}</span>
+  : <span key={i} className="about-sentence">{part.keep}</span>
+
 export default function About() {
+  const t = useText().about
   return (
-    <main className="about" aria-label="About Lucía Fernandez">
+    <main className="about" aria-label={t.label}>
       <PortfolioHeader currentPath="/about" />
       <div className="about-bio">
-        <p>Hi again! I’m Lucia, a third-year Graphic Design and Multimedia student currently on <span className="about-place">Erasmus in Antwerp.</span></p>
-        <p>Growing up between Spain and Canada gave me the opportunity to experience different cultures and perspectives, shaping the way I see the world and approach creativity.</p>
-        <p>I've always had a mind full of ideas, and design has become my way of exploring and communicating them visually. Throughout my studies, I've completed two summer internships, gaining experience in branding, digital design and the creative industry. <span className="about-sentence">I'm constantly</span> looking for new ways to experiment, learn and grow as a designer.</p>
+        {t.bio.map((paragraph, i) => <p key={i}>{paragraph.map(renderPart)}</p>)}
       </div>
-      <a className="about-cv" href="/CV_LUCIA_FERNANDEZ.pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF, new tab)">CV</a>
+      <a className="about-cv" href="/CV_LUCIA_FERNANDEZ.pdf" target="_blank" rel="noopener" aria-label={t.cvLabel}>CV</a>
     </main>
   )
 }

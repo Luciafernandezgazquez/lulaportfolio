@@ -1,8 +1,10 @@
+import { useText, format } from '../../i18n/index.js'
 import { useEffect, useRef, useState } from 'react'
 
 // Shows one image at a time and crossfades to the next on a fixed interval, looping.
 // All images stay mounted; the next one is decoded before the fade starts.
 export default function CrossfadeSlideshow({ title, images, interval = 3000, className = '' }) {
+  const t = useText().slideshow
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -43,12 +45,12 @@ export default function CrossfadeSlideshow({ title, images, interval = 3000, cla
     {images.map((image, i) => <img key={image.src} src={image.src} alt={image.alt} draggable="false"
       aria-hidden={i !== index} data-active={i === index} ref={element => { elements.current[i] = element }} />)}
     <div className="crossfade-controls">
-      <button type="button" onClick={() => move(-1)} aria-label="Previous image">←</button>
+      <button type="button" onClick={() => move(-1)} aria-label={t.previousImage}>←</button>
       {!reduced && <button type="button" onClick={() => setPaused(value => !value)}>
-        {paused ? 'Resume slideshow' : 'Pause slideshow'}
+        {paused ? t.resume : t.pause}
       </button>}
-      <button type="button" onClick={() => move(1)} aria-label="Next image">→</button>
+      <button type="button" onClick={() => move(1)} aria-label={t.nextImage}>→</button>
     </div>
-    <span className="crossfade-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>Image {index + 1} of {count}. {images[index].alt}</span>
+    <span className="crossfade-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>{format(t.imageStatus, { n: index + 1, total: count })} {images[index].alt}</span>
   </div>
 }

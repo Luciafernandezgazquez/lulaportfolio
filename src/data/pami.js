@@ -16,7 +16,8 @@ const bottles = (side, alt) => ({
   src: web(`pami-bottles-${side}-1800.png`),
 })
 
-export const pamiContent = {
+// Text lives in src/i18n/en.js and es.js.
+export const pamiContent = t => ({
   year: 2025,
   categories: ['Branding', 'Packaging'],
   // Interim asset: cropped from the 1440 px page design because the original green PaMí artwork
@@ -25,32 +26,29 @@ export const pamiContent = {
     src: web('pami-main-artwork.jpg'),
     width: 1314,
     height: 739,
-    alt: 'PaMí logotype in blue hand-painted letters around a cream butterfly on a green background',
+    alt: t.alt.mainArtwork,
   },
   labelSize: { width: 1050, height: 1181 },
   labelPairs: [
     {
-      name: 'Red',
-      front: { src: label('red', 'front'), alt: 'Front label of PaMí red wine: a pink butterfly with dark red spirals, Vino Tinto, Moscatel de Alejandría' },
-      back: { src: label('red', 'back'), alt: 'Back label of PaMí red wine: a cream butterfly silhouette on pink with production details' },
+      name: t.wines.red,
+      front: { src: label('red', 'front'), alt: t.alt.redFront },
+      back: { src: label('red', 'back'), alt: t.alt.redBack },
     },
     {
-      name: 'White',
-      front: { src: label('white', 'front'), alt: 'Front label of PaMí white wine: a turquoise butterfly with yellow spots, Vino Blanco, Cabernet Franc' },
-      back: { src: label('white', 'back'), alt: 'Back label of PaMí white wine: a cream butterfly silhouette on turquoise with production details' },
+      name: t.wines.white,
+      front: { src: label('white', 'front'), alt: t.alt.whiteFront },
+      back: { src: label('white', 'back'), alt: t.alt.whiteBack },
     },
     {
-      name: 'Rosé',
-      front: { src: label('rose', 'front'), alt: 'Front label of PaMí rosé wine: a lilac butterfly with orange outlines, Vino Rosado, Cabernet Franc' },
-      back: { src: label('rose', 'back'), alt: 'Back label of PaMí rosé wine: a cream butterfly silhouette on lilac with production details' },
+      name: t.wines.rose,
+      front: { src: label('rose', 'front'), alt: t.alt.roseFront },
+      back: { src: label('rose', 'back'), alt: t.alt.roseBack },
     },
   ],
   mockups: [
-    bottles('front', 'Fronts of the PaMí rosé, white and red wine bottles'),
-    bottles('back', 'Backs of the PaMí rosé, white and red wine bottles'),
+    bottles('front', t.alt.bottlesFront),
+    bottles('back', t.alt.bottlesBack),
   ],
-  paragraphs: [
-    [{ strong: 'PaMí' }, ' is a conceptual wine brand inspired by the metamorphosis of a butterfly, symbolising transformation, openness and human connection.'],
-    ['Built around the idea of “A metamorphosis in every sip,” the visual identity combines hand-painted illustrations, vibrant colours and organic textures. The project reimagines traditional wine branding through a youthful, expressive and approachable visual language.'],
-  ],
-}
+  paragraphs: t.paragraphs,
+})

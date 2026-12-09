@@ -26,6 +26,7 @@
 .project-text p { margin: 0; }
 .project-text p + p { margin-top: 1.2em; }
 .project-text strong { font-weight: 700; }
+.project-text .nowrap { white-space: nowrap; }
 
 /* The year: 18px on every page and screen size. */
 .project-year { font-size: 18px; font-weight: 400; line-height: 1.2; }

@@ -1,11 +1,11 @@
-import { projects } from '../data/projects.js'
+import { useProject } from '../data/projects.js'
 import ProjectLayout, { ProjectParagraphs } from '../components/projects/ProjectLayout.jsx'
 import './PeterPan.css'
 
-const project = projects.find(({ id }) => id === 'peter-pan')
-const { year, hero, posterAndCover, gradientCircle, openSpreads, stackedBooks, floatingBooks, silhouette, paragraphs } = project.content
 
 export default function PeterPan() {
+  const project = useProject('peter-pan')
+  const { year, hero, posterAndCover, gradientCircle, openSpreads, stackedBooks, floatingBooks, silhouette, paragraphs } = project.content
   return <ProjectLayout project={project}
     footerArt={<img className="peter-pan-silhouette" {...silhouette} loading="lazy" draggable="false" />}>
     <div className="peter-pan-content project-content">

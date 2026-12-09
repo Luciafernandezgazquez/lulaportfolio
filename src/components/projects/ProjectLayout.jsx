@@ -13,9 +13,14 @@ export default function ProjectLayout({ project, categories = project.categories
   </main>
 }
 
+// Pieces: 'text', { strong }, { br } or { keep } (never split across lines, bold with strong: true). See src/i18n/en.js.
+const paragraphPart = (part, i) => typeof part === 'string' ? part
+  : part.br ? <br key={i} />
+  : part.keep ? (part.strong ? <strong key={i} className="nowrap">{part.keep}</strong> : <span key={i} className="nowrap">{part.keep}</span>)
+  : <strong key={i}>{part.strong}</strong>
+
 export function ProjectParagraphs({ paragraphs }) {
-  return paragraphs.map((parts, index) => <p key={index}>{parts.map((part, i) =>
-    typeof part === 'string' ? part : part.br ? <br key={i} /> : <strong key={i}>{part.strong}</strong>)}</p>)
+  return paragraphs.map((parts, index) => <p key={index}>{parts.map(paragraphPart)}</p>)
 }
 
 export function ProjectDescription({ paragraphs, year }) {

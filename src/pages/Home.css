@@ -8,6 +8,17 @@
   padding: clamp(0.5rem, 2.93vh, 3rem) var(--gutter) 9.082vh;
 }
 
+/* EN / ES on the left, the navigation on the right. */
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.home-top .language-switch {
+  margin: 0.12em 0 0 0.02em;
+}
+
 .artwork-stage {
   container-type: size;
   display: grid;

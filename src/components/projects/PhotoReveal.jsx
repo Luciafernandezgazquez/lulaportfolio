@@ -8,7 +8,7 @@ const DESIGN_WIDTH = 1096 // field width at which photos use their nominal 140â€
 
 // Reveals each photo once, in random order, where the visitor points. Photos fade in, then stay
 // exactly where they appeared. Children marked data-reveal-avoid are never covered.
-export default function PhotoReveal({ photos, label, children }) {
+export default function PhotoReveal({ photos, alts = {}, label, showAllLabel, children }) {
   const root = useRef(null)
   const field = useRef(null)
   const queue = useRef([])
@@ -166,10 +166,10 @@ export default function PhotoReveal({ photos, label, children }) {
     return <div className="photo-reveal" ref={root} onPointerMove={onPointerMove} onPointerDown={onPointerDown}>
     {children}
     <div className="photo-reveal-field" ref={field} role="group" aria-label={label}>
-      {items.map(photo => <img key={photo.key} className="photo-reveal-item" src={photo.src} alt={photo.alt}
+      {items.map(photo => <img key={photo.key} className="photo-reveal-item" src={photo.src} alt={alts[photo.number] ?? ''}
         draggable="false" style={{ left: photo.x, top: photo.y, width: photo.w, height: photo.h }} />)}
     </div>
     {items.length < photos.length && !reduced && <button type="button" className="photo-reveal-all"
-      onClick={() => placeAll(Math.random)}>Show all photographs</button>}
+      onClick={() => placeAll(Math.random)}>{showAllLabel}</button>}
   </div>
 }

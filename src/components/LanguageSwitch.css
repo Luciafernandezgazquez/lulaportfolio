@@ -1,0 +1,45 @@
+/* EN / ES at the top left of the home page (HOME_TRANSLATE.jpg): the active language is underlined. */
+.language-switch {
+  display: flex;
+  gap: 1em;
+  font-size: clamp(1rem, 1.389vw, 1.65rem);
+  line-height: 1;
+}
+
+.language-switch button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f4bead;
+  font: inherit;
+  font-weight: 300;
+}
+
+/* A 1px line under the letters only (a text underline would run past them). */
+.language-switch button::after {
+  content: '';
+  position: absolute;
+  left: 0.06em;
+  right: 0.02em;
+  top: calc(1em + 0.05em);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.language-switch button[aria-pressed='true']::after { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .language-switch button:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-switch button::after { transition: none; }
+}
+
+.language-switch button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}

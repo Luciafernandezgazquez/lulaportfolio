@@ -1,14 +1,16 @@
-import { projects } from '../data/projects.js'
+import { useProject } from '../data/projects.js'
+import { useText } from '../i18n/index.js'
 import ProjectLayout, { ProjectDescription } from '../components/projects/ProjectLayout.jsx'
 import ProjectSlideshow from '../components/projects/ProjectSlideshow.jsx'
 import './Komvida.css'
 
-const project = projects.find(({ id }) => id === 'komvida')
-const { slides, mockups, paragraphs, year } = project.content
 
 export default function Komvida() {
+  const project = useProject('komvida')
+  const { slides, mockups, paragraphs, year } = project.content
+  const t = useText().projects['komvida']
   return <ProjectLayout project={project}>
-    <ProjectSlideshow title="Komvida brand identity guidelines" slides={slides} />
+    <ProjectSlideshow title={t.slideshowTitle} slides={slides} />
     <div className="project-image-grid">
       <img {...mockups[0]} />
       <ProjectDescription paragraphs={paragraphs} year={year} />

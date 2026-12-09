@@ -1,7 +1,9 @@
+import { useText, format } from '../../i18n/index.js'
 import { useEffect, useRef, useState } from 'react'
 import './ProjectSlideshow.css'
 
 export default function ProjectSlideshow({ title, slides }) {
+  const t = useText().slideshow
   const [step, setStep] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -79,14 +81,14 @@ export default function ProjectSlideshow({ title, slides }) {
     {[-1, 1].map(direction => {
       const previous = direction < 0
       return <button key={direction} type="button" className={previous ? 'previous-slide' : 'next-slide'}
-        aria-label={previous ? 'Previous slide' : 'Next slide'}
+        aria-label={previous ? t.previousSlide : t.nextSlide}
         onClick={event => {
           if (!swiped.current || event.detail === 0) move(direction)
         }}><span aria-hidden="true">{previous ? '←' : '→'}</span></button>
     })}
     {!reduced && <button className="slide-playback" type="button" onClick={() => setPaused(value => !value)}>
-      {paused ? 'Resume slideshow' : 'Pause slideshow'}
+      {paused ? t.resume : t.pause}
     </button>}
-    <span className="slide-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>Slide {index + 1} of {slides.length}. {slides[index].description}</span>
+    <span className="slide-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>{format(t.slideStatus, { n: index + 1, total: slides.length })} {slides[index].description}</span>
   </section>
 }

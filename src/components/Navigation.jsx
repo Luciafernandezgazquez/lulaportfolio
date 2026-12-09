@@ -1,13 +1,14 @@
+import { useText } from '../i18n/index.js'
 import './Navigation.css'
 
-const portfolioLinks = [{ label: 'About', href: '/about' }, { label: 'Projects', href: '/projects' }]
-
-export default function Navigation({ links = portfolioLinks, currentPath }) {
+export default function Navigation({ currentPath }) {
+  const t = useText().nav
+  const links = [{ label: t.about, href: '/about' }, { label: t.projects, href: '/projects' }]
   return (
-    <nav className="portfolio-nav" aria-label="Main navigation">
+    <nav className="portfolio-nav" aria-label={t.label}>
       {links.map(({ label, href }) => (
         <a
-          key={label}
+          key={href}
           href={href}
           aria-current={href && href === currentPath ? 'page' : undefined}
           role={href ? undefined : 'link'}

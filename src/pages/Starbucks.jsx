@@ -1,10 +1,9 @@
-import { projects } from '../data/projects.js'
+import { useProject } from '../data/projects.js'
+import { useText } from '../i18n/index.js'
 import ProjectLayout, { ProjectParagraphs } from '../components/projects/ProjectLayout.jsx'
 import Cup3D from '../components/projects/Cup3D.jsx'
 import './Starbucks.css'
 
-const project = projects.find(({ id }) => id === 'starbucks')
-const { year, hero, posters, cups, cupPrint, wall, illustrations, paragraphs } = project.content
 
 // The hero shows the three posters in one row; narrow screens stack them instead. A blank
 // source for the hidden layout stops the browser downloading images it will not show.
@@ -13,6 +12,9 @@ const NARROW = '(max-width: 760px)'
 const WIDE = '(min-width: 761px)'
 
 export default function Starbucks() {
+  const project = useProject('starbucks')
+  const { year, hero, posters, cups, cupPrint, wall, illustrations, paragraphs } = project.content
+  const t = useText().projects['starbucks']
   return <ProjectLayout project={project}>
     <div className="starbucks-content project-content">
       <picture className="starbucks-hero">
@@ -27,7 +29,7 @@ export default function Starbucks() {
       </div>
       <div className="starbucks-intro">
         <Cup3D className="starbucks-cups" printSrc={cupPrint} fallback={cups}
-          label="Takeaway paper cup with a black lid, printed with the Fourth of July illustration" />
+          label={t.cupLabel} />
         <div className="starbucks-text">
           <div className="starbucks-description project-text"><ProjectParagraphs paragraphs={paragraphs} /></div>
           <time className="project-year" dateTime={String(year)}>{year}</time>

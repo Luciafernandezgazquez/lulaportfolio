@@ -1,0 +1,47 @@
+/* 404: the shared header, one line of body text and a pill back to Projects, centred on the page. */
+.not-found {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.not-found-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 2.78vw, 2.5rem);
+  color: var(--project-ink);
+  text-align: center;
+}
+
+.not-found-body p { margin: 0; }
+
+/* Same pill as the category labels; on hover it turns into an outline, like the CV button. */
+.not-found-link {
+  --pill-width: clamp(6.75rem, 11.74vw, 11rem);
+  display: grid;
+  place-items: center;
+  width: var(--pill-width);
+  aspect-ratio: 169 / 39;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: calc(var(--pill-width) * 20 / 169);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease-in-out, color 180ms ease-in-out;
+}
+
+.not-found-link:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.not-found-link:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 4px;
+}
