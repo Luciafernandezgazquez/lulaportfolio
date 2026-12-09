@@ -1,0 +1,46 @@
+/*
+  Shared by every project page (ProjectLayout). Pages add only their own layout on top:
+  each sets --editorial-width (the content column) and, where needed, --px (one design pixel).
+*/
+.project-detail {
+  --gutter: clamp(1.25rem, 4.1667vw, 6rem);
+  --section-gap: clamp(1.75rem, 3.54vw, 5rem);
+  --project-ink: #5a617e;
+  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
+  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
+  /* The same space below the pills on every page that ends on them (Peter Pan and On Bloom end
+     on full-bleed art and set their own). */
+  padding: clamp(1rem, 2.64vh, 3rem) var(--gutter) clamp(3rem, 7.8vw, 7rem);
+}
+
+/* The editorial column below the header. */
+.project-content {
+  width: var(--editorial-width);
+  margin: var(--section-gap) auto 0;
+  color: var(--project-ink);
+  font-weight: 400;
+}
+
+/* Body copy: the description paragraphs on every project page. */
+.project-text { font-size: 18px; font-weight: 400; line-height: 1.2; }
+.project-text p { margin: 0; }
+.project-text p + p { margin-top: 1.2em; }
+.project-text strong { font-weight: 700; }
+
+/* The year: 18px on every page and screen size. */
+.project-year { font-size: 18px; font-weight: 400; line-height: 1.2; }
+
+/* Category pills at the bottom of the page, 85 design px apart. */
+.project-badges {
+  --pill-width: clamp(6.75rem, 11.74vw, 11rem);
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--pill-width) * 85 / 169);
+  margin-top: clamp(2.5rem, 4.86vw, 6rem);
+}
+.project-badges .carousel-label { position: static; height: auto; aspect-ratio: 169 / 39; }
+
+@media (max-width: 760px) {
+  .project-text { font-size: 1.0625rem; }
+  .project-badges { gap: 1rem; }
+}

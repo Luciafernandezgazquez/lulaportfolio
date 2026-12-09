@@ -112,9 +112,9 @@
   font-size: min(18.5vw, 34vh, 370px);
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  cursor: grab;
+  cursor: var(--cursor-hover);
 }
-.carousel-stage:active { cursor: grabbing; }
+.carousel-stage:active { cursor: var(--cursor-hover); }
 .carousel-stage:focus-visible { outline-offset: -3px; }
 .project-card {
   position: absolute;
@@ -168,7 +168,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  cursor: pointer;
+  cursor: var(--cursor-hover);
 }
 .carousel-indicators button::before {
   content: '';
@@ -207,7 +207,7 @@
 .contact-form .about-cv {
   margin-top: min(3vw, 4vh); height: min(4.8vw, 7vh); min-height: 44px;
   width: clamp(140px, 12.3vw, 210px);
-  color: var(--color-background); cursor: pointer;
+  color: var(--color-background); cursor: var(--cursor-hover);
 }
 .contact-form .about-cv:is(:hover,:focus-visible) { color: var(--color-primary); }
 .contact-form [role='status'] {
@@ -252,13 +252,13 @@
   pointer-events: none;
 }
 
-.project-socials a { cursor: pointer; }
+.project-socials a { cursor: var(--cursor-hover); }
 .project-socials svg {
   transform-origin: center;
   transition: transform 180ms ease-in-out;
 }
 .project-socials a:is(:hover, :focus-visible) svg { transform: scale(1.15); }
-.arrow-link { cursor: pointer; }
+.arrow-link { cursor: var(--cursor-hover); }
 .arrow-label { position: relative; }
 .arrow-label > [aria-hidden] { visibility: hidden; }
 .arrow-label-text { position: absolute; inset: 0 auto auto 0; width: max-content; }

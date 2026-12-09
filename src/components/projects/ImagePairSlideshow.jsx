@@ -71,7 +71,7 @@ export default function ImagePairSlideshow({ title, pairs, size, interval = 3000
       </button>}
       <button type="button" onClick={() => move(1)} aria-label="Next label pair">→</button>
     </div>
-    <span className="image-pair-status" aria-live={playing ? 'off' : 'polite'}>
+    <span className="image-pair-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>
       {current.name}, {index + 1} of {count}.
     </span>
   </div>

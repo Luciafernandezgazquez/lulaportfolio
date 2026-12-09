@@ -9,16 +9,16 @@ const bottleSizes = '(max-width: 760px) 90vw, 40vw'
 
 export default function Pami() {
   return <ProjectLayout project={project} categories={categories}>
-    <div className="pami-content">
+    <div className="pami-content project-content">
       <div className="pami-hero">
         <img {...mainArtwork} fetchPriority="high" draggable="false" />
-        <time dateTime={String(year)}>{year}</time>
+        <time className="project-year" dateTime={String(year)}>{year}</time>
       </div>
       <section className="pami-labels" aria-labelledby="pami-labels-heading">
         <h2 id="pami-labels-heading">Label Design</h2>
         <ImagePairSlideshow title="PaMí front and back wine labels" pairs={labelPairs} size={labelSize} />
       </section>
-      <div className="pami-description"><ProjectParagraphs paragraphs={paragraphs} /></div>
+      <div className="pami-description project-text"><ProjectParagraphs paragraphs={paragraphs} /></div>
       {mockups.map(image => <picture key={image.src} className="pami-bottles">
         <img {...image} sizes={bottleSizes} loading="lazy" decoding="async" draggable="false" />
       </picture>)}

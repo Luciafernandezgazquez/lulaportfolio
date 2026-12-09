@@ -1,5 +1,6 @@
 import PortfolioHeader from '../PortfolioHeader.jsx'
 import CategoryBadge from './CategoryBadge.jsx'
+import './ProjectLayout.css'
 
 export default function ProjectLayout({ project, categories = project.categories, footerArt, children }) {
   return <main className={`project-detail ${project.id}`} aria-label={project.title}>
@@ -18,8 +19,8 @@ export function ProjectParagraphs({ paragraphs }) {
 }
 
 export function ProjectDescription({ paragraphs, year }) {
-  return <div className="project-description">
+  return <div className="project-description project-text">
     <ProjectParagraphs paragraphs={paragraphs} />
-    <time>{year}</time>
+    <time className="project-year" dateTime={String(year)}>{year}</time>
   </div>
 }

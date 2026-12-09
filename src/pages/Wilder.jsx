@@ -13,14 +13,14 @@ function SectionTitle({ id, children }) {
 
 export default function Wilder() {
   return <ProjectLayout project={project} categories={categories}>
-    <div className="wilder-content">
+    <div className="wilder-content project-content">
       <img className="wilder-hero" {...hero} fetchPriority="high" draggable="false" />
 
       <div className="wilder-intro">
         <img className="wilder-poster" {...poster} loading="lazy" draggable="false" />
         <div className="wilder-intro-text">
-          <div className="wilder-description"><ProjectParagraphs paragraphs={paragraphs} /></div>
-          <time dateTime={String(year)}>{year}</time>
+          <div className="wilder-description project-text"><ProjectParagraphs paragraphs={paragraphs} /></div>
+          <time className="project-year" dateTime={String(year)}>{year}</time>
           <img className="wilder-social" {...socialMockup} loading="lazy" draggable="false" />
         </div>
       </div>

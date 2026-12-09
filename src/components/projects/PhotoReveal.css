@@ -25,6 +25,6 @@
   color: var(--project-ink);
   font: inherit;
   font-size: 0.875rem;
-  cursor: pointer;
+  cursor: var(--cursor-hover);
 }
 .photo-reveal-all:not(:focus-visible) { clip-path: inset(50%); }

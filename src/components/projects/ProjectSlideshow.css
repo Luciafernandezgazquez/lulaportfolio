@@ -16,7 +16,7 @@
   border: 0;
   padding: 0 2%;
   background: transparent;
-  cursor: pointer;
+  cursor: var(--cursor-hover);
 }
 .previous-slide { left: 0; text-align: left; }
 .next-slide { right: 0; text-align: right; }
@@ -31,13 +31,12 @@
   color: var(--project-ink);
   font-size: 1.2rem;
 }
-.project-slideshow button[aria-disabled='true'] { cursor: default; }
+.project-slideshow button[aria-disabled='true'] { cursor: var(--cursor); }
 @media (hover: hover) {
   .project-slideshow:hover button:not([aria-disabled='true']) span { visibility: visible; }
 }
 .project-slideshow button:focus-visible span { visibility: visible; }
 .project-slideshow :focus-visible { outline-offset: -2px; }
-.slide-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .project-slideshow .slide-playback {
   inset: auto 0.75rem 0.75rem auto;
   width: auto;

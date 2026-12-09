@@ -5,32 +5,6 @@
   padding: clamp(1rem, 2.64vh, 3rem) clamp(1.25rem, 4.1667vw, 6rem) clamp(2rem, 9.67vh, 8rem);
 }
 
-.about-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.about-logo {
-  position: relative;
-  overflow: hidden;
-  width: clamp(44px, 3.61vw, 64px);
-  aspect-ratio: 617 / 616;
-  margin-left: 0.2vw;
-}
-
-.about-logo img {
-  position: absolute;
-  width: calc(2000 / 950 * 100%);
-  height: calc(1333 / 947 * 100%);
-  left: calc(-503 / 950 * 100%);
-  top: calc(-238 / 947 * 100%);
-}
-
-.about-header .portfolio-nav {
-  gap: clamp(2rem, 7.99vw, 12rem);
-}
-
 .about-bio {
   align-self: flex-end;
   --bio-spacing-unit: clamp(1.125rem, 1.6667vw, 2rem);

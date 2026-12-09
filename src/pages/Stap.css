@@ -4,19 +4,9 @@
   the header and hero fit the first viewport. --px is one design pixel.
 */
 .stap {
-  --project-ink: #5a617e;
-  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
-  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
   --editorial-width: min(83cqw, calc(var(--available-height) * 2400 / 1339));
   --px: calc(var(--editorial-width) / 1320);
   container-type: inline-size;
-  padding-bottom: calc(124 * var(--px));
-}
-.stap-content {
-  width: var(--editorial-width);
-  margin: var(--section-gap) auto 0;
-  color: var(--project-ink);
-  font-weight: 400;
 }
 .stap-hero { display: block; width: 100%; height: auto; }
 .stap-year {
@@ -24,8 +14,6 @@
   margin-top: calc(34 * var(--px) - 0.25em);
   padding-right: calc(3 * var(--px));
   text-align: right;
-  font-size: 18px;
-  line-height: 1.2;
 }
 
 /* Video on the left (906 design px); right-aligned text starting 102 px below its top. The pills
@@ -43,7 +31,7 @@
   flex: none;
   width: calc(906 * var(--px));
   margin-bottom: calc(194 * var(--px));
-  cursor: pointer;
+  cursor: var(--cursor-hover);
   -webkit-tap-highlight-color: transparent;
 }
 .stap-video-link:focus-visible { outline: 2px solid var(--project-ink); outline-offset: 4px; }
@@ -68,24 +56,21 @@
 .stap-description {
   padding: calc(102 * var(--px) - 0.22em) calc(6 * var(--px)) 1.5rem 0;
   text-align: right;
-  font-size: 18px;
-  line-height: 1.2;
 }
-.stap-description p { margin: 0; white-space: nowrap; }
+.stap-description p { white-space: nowrap; }
 .stap-description p + p { margin-top: 2.4em; }
 .stap-description p + p + p { margin-top: 1.2em; }
-.stap-description strong { font-weight: 700; }
 
-.stap .project-badges { gap: calc(var(--pill-width) * 108 / 169); margin-top: 0; }
+.stap .project-badges { margin-top: 0; }
 
 @media (max-width: 760px) {
-  .stap { --editorial-width: 100cqw; padding-bottom: 1rem; }
+  .stap { --editorial-width: 100cqw; }
   .stap-year { margin-top: 0.75rem; }
   .stap-intro { flex-direction: column; gap: 0; margin-top: 2rem; }
   .stap-video-link { width: 100%; margin-bottom: 0; }
-  .stap-description { padding: 2rem 0 0; font-size: 1.0625rem; }
+  .stap-description { padding: 2rem 0 0; }
   .stap-description p { white-space: normal; }
   .stap-description br { display: none; }
   .stap-description p + p, .stap-description p + p + p { margin-top: 1.2em; }
-  .stap .project-badges { gap: 1rem; margin-top: 3rem; }
+  .stap .project-badges { margin-top: 3rem; }
 }

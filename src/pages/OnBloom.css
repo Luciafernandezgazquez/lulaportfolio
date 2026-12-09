@@ -5,20 +5,11 @@
   works in the full-bleed footer.
 */
 .on-bloom {
-  --project-ink: #5a617e;
-  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
-  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
   --editorial-width: min(83cqw, calc(var(--available-height) * 16 / 9));
   --px: calc(var(--editorial-width) / 1320);
   container-type: inline-size;
   overflow-x: clip;
   padding-bottom: 0;
-}
-.on-bloom-content {
-  width: var(--editorial-width);
-  margin: var(--section-gap) auto 0;
-  color: var(--project-ink);
-  font-weight: 400;
 }
 /* The whole 4:3 mockup fits the viewport below the header, uncropped. */
 .on-bloom-hero {
@@ -35,19 +26,13 @@
   z-index: 1;
   left: 0;
   top: 0;
-  font-size: 18px;
-  line-height: 1.2;
 }
-.on-bloom-description p { margin: 0; white-space: nowrap; }
-.on-bloom-description p + p { margin-top: 1.2em; }
-.on-bloom-description strong { font-weight: 700; }
+.on-bloom-description p { white-space: nowrap; }
 .on-bloom-year {
   position: absolute;
   z-index: 1;
   left: calc(593 * var(--px));
   top: calc(10 * var(--px));
-  font-size: 18px;
-  line-height: 1.2;
 }
 
 /* Full-bleed footer image with the category pills centred on top. */
@@ -67,7 +52,6 @@
   .on-bloom { --editorial-width: min(100cqw, calc(var(--available-height) * 16 / 9)); }
   .on-bloom .photo-reveal { display: flex; flex-direction: column; height: auto; margin: 2.5rem 0 3rem; }
   .on-bloom-description, .on-bloom-year { position: static; }
-  .on-bloom-description { font-size: 1.0625rem; }
   .on-bloom-description p { white-space: normal; }
   .on-bloom-description br { display: none; }
   .on-bloom-year { order: -1; margin-bottom: 1rem; text-align: right; }

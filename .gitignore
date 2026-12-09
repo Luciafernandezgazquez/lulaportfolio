@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original design files, kept locally as backups (never built or deployed)
+design-source/

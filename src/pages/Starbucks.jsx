@@ -14,7 +14,7 @@ const WIDE = '(min-width: 761px)'
 
 export default function Starbucks() {
   return <ProjectLayout project={project}>
-    <div className="starbucks-content">
+    <div className="starbucks-content project-content">
       <picture className="starbucks-hero">
         <source media={NARROW} srcSet={BLANK} />
         <img {...hero} fetchPriority="high" draggable="false" />
@@ -29,8 +29,8 @@ export default function Starbucks() {
         <Cup3D className="starbucks-cups" printSrc={cupPrint} fallback={cups}
           label="Takeaway paper cup with a black lid, printed with the Fourth of July illustration" />
         <div className="starbucks-text">
-          <div className="starbucks-description"><ProjectParagraphs paragraphs={paragraphs} /></div>
-          <time dateTime={String(year)}>{year}</time>
+          <div className="starbucks-description project-text"><ProjectParagraphs paragraphs={paragraphs} /></div>
+          <time className="project-year" dateTime={String(year)}>{year}</time>
         </div>
       </div>
       <img className="starbucks-wall" {...wall} loading="lazy" draggable="false" />

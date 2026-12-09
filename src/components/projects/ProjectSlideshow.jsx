@@ -87,6 +87,6 @@ export default function ProjectSlideshow({ title, slides }) {
     {!reduced && <button className="slide-playback" type="button" onClick={() => setPaused(value => !value)}>
       {paused ? 'Resume slideshow' : 'Pause slideshow'}
     </button>}
-    <span className="slide-status" aria-live={playing ? 'off' : 'polite'}>Slide {index + 1} of {slides.length}. {slides[index].description}</span>
+    <span className="slide-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>Slide {index + 1} of {slides.length}. {slides[index].description}</span>
   </section>
 }

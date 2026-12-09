@@ -4,19 +4,9 @@
   the header and the poster row fit the first viewport. --px is one design pixel.
 */
 .starbucks {
-  --project-ink: #5a617e;
-  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
-  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
   --editorial-width: min(83cqw, calc(var(--available-height) * 2200 / 1171));
   --px: calc(var(--editorial-width) / 1320);
   container-type: inline-size;
-  padding-bottom: calc(69 * var(--px));
-}
-.starbucks-content {
-  width: var(--editorial-width);
-  margin: var(--section-gap) auto 0;
-  color: var(--project-ink);
-  font-weight: 400;
 }
 .starbucks-content img { display: block; max-width: 100%; height: auto; }
 .starbucks-hero, .starbucks-content .starbucks-hero img { display: block; width: 100%; }
@@ -34,9 +24,7 @@
   font-size: 18px;
   line-height: 1.2;
 }
-.starbucks-description p { margin: 0; white-space: nowrap; }
-.starbucks-description p + p { margin-top: 1.2em; }
-.starbucks-description strong { font-weight: 700; }
+.starbucks-description p { white-space: nowrap; }
 .starbucks-text time { display: block; margin: auto 0 -0.2em; }
 
 .starbucks-content .starbucks-wall { width: calc(643 * var(--px)); margin: calc(208 * var(--px)) auto 0; }
@@ -53,7 +41,7 @@
 .starbucks .project-badges { margin-top: calc(161 * var(--px)); }
 
 @media (max-width: 760px) {
-  .starbucks { --editorial-width: 100cqw; padding-bottom: 1rem; }
+  .starbucks { --editorial-width: 100cqw; }
   .starbucks-content .starbucks-hero { display: none; }
   .starbucks-posters { display: grid; gap: 1rem; }
   .starbucks-posters img { width: 100%; }

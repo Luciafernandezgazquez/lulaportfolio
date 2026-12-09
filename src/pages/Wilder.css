@@ -5,19 +5,12 @@
   inside the two research columns --col is one design pixel of the 640 px column.
 */
 .wilder {
-  --project-ink: #5a617e;
-  --header-space: calc(clamp(1rem, 2.64vh, 3rem) + clamp(44px, 3.61vw, 64px));
-  --available-height: calc(100svh - var(--header-space) - 2 * var(--section-gap));
   --editorial-width: min(83%, calc(var(--available-height) * 16 / 9));
   overflow-x: clip;
 }
 .wilder-content {
   --px: calc(100cqw / 1320);
   container-type: inline-size;
-  width: var(--editorial-width);
-  margin: var(--section-gap) auto 0;
-  color: var(--project-ink);
-  font-weight: 400;
 }
 /* Every image fits the viewport below the header, uncropped. */
 .wilder-content img {
@@ -38,11 +31,8 @@
 .wilder-content .wilder-poster { align-self: start; object-position: left top; }
 /* The poster alone sets the row height; the column stretches to it and never makes the row taller. */
 .wilder-intro-text { display: flex; flex-direction: column; contain: size; }
-.wilder-description { font-size: 18px; line-height: 1.2; }
-.wilder-description p { max-width: 18em; margin: 0; }
-.wilder-description p + p { margin-top: 1.2em; }
-.wilder-description strong { font-weight: 700; }
-.wilder-intro time { display: block; margin: 1.2em 0 calc(81.5 * var(--px)); text-align: right; font-size: 18px; line-height: 1.2; }
+.wilder-description p { max-width: 18em; }
+.wilder-intro time { display: block; margin: 1.2em 0 calc(81.5 * var(--px)); text-align: right; }
 /* Pushed to the bottom so it ends level with the poster; shrinks proportionally if space runs out. */
 .wilder-content .wilder-social {
   flex: 0 1 auto;
@@ -121,13 +111,12 @@
   color: var(--project-ink);
   font: inherit;
   font-size: 0.875rem;
-  cursor: pointer;
+  cursor: var(--cursor-hover);
 }
 .crossfade-controls button:focus-visible { outline: 1px solid var(--project-ink); outline-offset: 2px; }
 @media (hover: hover) {
   .crossfade-slideshow:not(:hover):not(:focus-within) .crossfade-controls { clip-path: inset(50%); }
 }
-.crossfade-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .wilder-floor { margin: calc(285 * var(--px)) 0 calc(179 * var(--px)); }
 .wilder-floor-body {
@@ -163,10 +152,7 @@
 .wilder-legend .wilder-dot { left: calc(11.5 * var(--px)); width: calc(28 * var(--px)); height: calc(28 * var(--px)); }
 .wilder-content .wilder-floor-plan { mix-blend-mode: multiply; }
 
-.wilder .project-badges {
-  gap: calc(var(--pill-width) * 85 / 169);
-  margin: 0 0 clamp(2rem, 13.2vw, 14rem);
-}
+.wilder .project-badges { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .wilder-sketch img, .wilder-content .crossfade-slideshow img { transition: none; }
@@ -176,7 +162,6 @@
   .wilder { --editorial-width: min(100%, calc(var(--available-height) * 16 / 9)); }
   .wilder-intro, .wilder-slides, .wilder-research { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
   .wilder-intro, .wilder-slides, .wilder-research { margin-top: 3rem; }
-  .wilder-description { font-size: 1.0625rem; }
   .wilder-description p { max-width: none; }
   .wilder-intro-text { contain: none; }
   .wilder-intro time { margin: 1rem 0 0; }
@@ -191,5 +176,4 @@
   .wilder-legend li { height: 3rem; }
   .wilder-legend .wilder-dot { left: 0.625rem; width: 1.5rem; height: 1.5rem; }
   .wilder-content .wilder-floor-plan { width: 70%; margin: 0 auto; }
-  .wilder .project-badges { gap: 1rem; margin-bottom: 1rem; }
 }

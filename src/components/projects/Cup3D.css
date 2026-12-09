@@ -2,12 +2,12 @@
 .cup-3d {
   position: relative;
   aspect-ratio: 1000 / 848;
-  cursor: grab;
+  cursor: var(--cursor-hover);
   touch-action: pan-y;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.cup-3d.is-dragging { cursor: grabbing; }
+.cup-3d.is-dragging { cursor: var(--cursor-hover); }
 .cup-3d:focus-visible { outline: 2px solid var(--project-ink, currentColor); outline-offset: 4px; }
 .cup-3d-canvas {
   position: absolute;

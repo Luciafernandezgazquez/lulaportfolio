@@ -49,6 +49,6 @@ export default function CrossfadeSlideshow({ title, images, interval = 3000, cla
       </button>}
       <button type="button" onClick={() => move(1)} aria-label="Next image">→</button>
     </div>
-    <span className="crossfade-status" aria-live={playing ? 'off' : 'polite'}>Image {index + 1} of {count}. {images[index].alt}</span>
+    <span className="crossfade-status visually-hidden" aria-live={playing ? 'off' : 'polite'}>Image {index + 1} of {count}. {images[index].alt}</span>
   </div>
 }
