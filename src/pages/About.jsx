@@ -15,7 +15,7 @@ export default function About() {
       <div className="about-bio">
         {t.bio.map((paragraph, i) => <p key={i}>{paragraph.map(renderPart)}</p>)}
       </div>
-      <a className="about-cv" href="/CV_LUCIA_FERNANDEZ.pdf" target="_blank" rel="noopener" aria-label={t.cvLabel}>CV</a>
+      <a className="about-cv" href="/CV_LUCIA_FERNANDEZ.pdf?v=2" target="_blank" rel="noopener noreferrer"aria-label={t.cvLabel}>CV</a>
     </main>
   )
 }
